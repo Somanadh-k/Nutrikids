@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — NutriKids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/register.css">
+
+</head>
+<body>
+
+<nav class="navbar" id="navbar" style="border-bottom:1px solid var(--border)">
+  <div class="navbar-container">
+    <a href="../index.html" class="navbar-brand">
+      <div class="brand-icon">🥦</div>
+      <span class="brand-text">NutriKids</span>
+    </a>
+    <div class="navbar-links">
+      <a href="../index.html" class="navbar-link">Home</a>
+      <a href="tracker.html" class="navbar-link">Tracker</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="login.html" class="btn-nav-outline">Already have an account?</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="auth-page">
+  <div class="auth-container">
+
+    <!-- Left Panel -->
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="auth-brand-icon">🥦</div>
+        NutriKids
+      </div>
+
+      <div class="auth-steps">
+        <h2>Start Your Child's Nutrition Journey</h2>
+        <p>Set up your account in just 3 simple steps and start making healthier food choices today.</p>
+        <ul class="step-list">
+          <li class="step-item">
+            <div class="step-num" id="sideStep1">1</div>
+            <div class="step-text">
+              <h4>Create Your Account</h4>
+              <p>Basic contact information and secure password</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num" id="sideStep2">2</div>
+            <div class="step-text">
+              <h4>Add Your Child(ren)</h4>
+              <p>Age, gender, weight, height & dietary preferences</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num" id="sideStep3">3</div>
+            <div class="step-text">
+              <h4>Verify Your Phone</h4>
+              <p>Quick OTP verification for account security</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="plan-card">
+        <h3>🆓 Free Plan — Everything Included</h3>
+        <div class="plan-feature">AI meal analysis — unlimited</div>
+        <div class="plan-feature">Nutrition tracking for up to 3 children</div>
+        <div class="plan-feature">NutriBot AI assistant</div>
+        <div class="plan-feature">9 Indian languages supported</div>
+        <div class="plan-price">₹0 <span>/ forever</span></div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="auth-right">
+      <h1>Create Your Account</h1>
+      <p class="subtitle">Already have an account? <a href="login.html">Sign in</a></p>
+
+      <!-- Progress Indicator -->
+      <div class="reg-progress">
+        <div class="reg-step">
+          <div class="reg-step-circle active" id="pStep1">1</div>
+          <div class="reg-step-label">Account</div>
+        </div>
+        <div class="reg-step-line" id="pLine1"></div>
+        <div class="reg-step">
+          <div class="reg-step-circle" id="pStep2">2</div>
+          <div class="reg-step-label">Children</div>
+        </div>
+        <div class="reg-step-line" id="pLine2"></div>
+        <div class="reg-step">
+          <div class="reg-step-circle" id="pStep3">3</div>
+          <div class="reg-step-label">Verify</div>
+        </div>
+      </div>
+
+      <!-- Step 1: Account Info -->
+      <div class="reg-form-step active" id="step1">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" class="form-input" id="reg-fname" placeholder="Sunita">
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" class="form-input" id="reg-lname" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <span class="input-prefix">✉️</span>
+            <input type="email" class="form-input input-with-prefix" id="reg-email" placeholder="you@example.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <div class="input-wrap">
+            <span class="input-prefix">📱</span>
+            <input type="tel" class="form-input input-with-prefix" id="reg-phone" placeholder="10-digit number" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'')">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <span class="input-prefix">🔒</span>
+            <input type="password" class="form-input input-with-prefix" id="reg-password" placeholder="Min 8 characters" oninput="checkPasswordStrength(this.value)">
+            <button class="input-toggle" type="button" onclick="togglePwd('reg-password', this)">👁️</button>
+          </div>
+          <div class="pwd-strength" id="pwd-strength" style="display:none">
+            <div class="pwd-strength-bar"><div class="pwd-strength-fill" id="pwd-fill"></div></div>
+            <div class="pwd-strength-label" id="pwd-label"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <span class="input-prefix">🔒</span>
+            <input type="password" class="form-input input-with-prefix" id="reg-confirm-pwd" placeholder="Re-enter password">
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1.25rem;">
+          <input type="checkbox" id="reg-agree" style="width:auto;accent-color:var(--green-500);margin-top:.15rem">
+          <label for="reg-agree" style="font-size:.84rem;color:var(--text-secondary);cursor:pointer;line-height:1.5;margin:0">I agree to NutriKids' <a href="#" style="color:var(--green-600)">Terms of Service</a> and <a href="#" style="color:var(--green-600)">Privacy Policy</a></label>
+        </div>
+        <button class="btn-next" onclick="nextStep(1)">Continue →</button>
+      </div>
+
+      <!-- Step 2: Child Info -->
+      <div class="reg-form-step" id="step2">
+        <p style="font-size:.9rem;color:var(--text-muted);margin-bottom:1.25rem;">Tell us about your child(ren) so we can personalize nutrition recommendations.</p>
+        <div id="children-container">
+          <div class="child-row" id="child-0">
+            <h4 style="font-size:.9rem;font-weight:700;margin-bottom:1rem;">👶 Child 1</h4>
+            <div class="form-group">
+              <label>Child's Name</label>
+              <input type="text" class="form-input" placeholder="e.g. Arjun">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" class="form-input">
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <select class="form-select">
+                  <option value="">Select</option>
+                  <option>Boy</option>
+                  <option>Girl</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Weight (kg)</label>
+                <input type="number" class="form-input" placeholder="e.g. 25" step="0.1">
+              </div>
+              <div class="form-group">
+                <label>Height (cm)</label>
+                <input type="number" class="form-input" placeholder="e.g. 120" step="0.1">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Dietary Preference</label>
+              <select class="form-select">
+                <option>Vegetarian</option>
+                <option>Eggetarian</option>
+                <option>Non-Vegetarian</option>
+                <option>Vegan</option>
+                <option>Jain Vegetarian</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Known Allergies (optional)</label>
+              <input type="text" class="form-input" placeholder="e.g. Peanuts, Milk, Soy">
+              <div class="field-hint">Separate multiple allergies with commas</div>
+            </div>
+          </div>
+        </div>
+        <button onclick="addChild()" style="width:100%;padding:.65rem;border:2px dashed var(--border);border-radius:var(--radius-xl);background:none;color:var(--text-muted);cursor:pointer;font-size:.88rem;margin-bottom:1rem;transition:var(--transition)" onmouseover="this.style.borderColor='var(--green-400)'" onmouseout="this.style.borderColor='var(--border)'">+ Add Another Child</button>
+        <div class="reg-btns">
+          <button class="btn-back" onclick="prevStep(2)">← Back</button>
+          <button class="btn-next" onclick="nextStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Phone Verification -->
+      <div class="reg-form-step" id="step3">
+        <div id="step3-phone">
+          <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.6;margin-bottom:1.5rem;">We'll send a 6-digit OTP to <strong id="phone-display"></strong> to verify your account.</p>
+          <div style="background:var(--bg);border-radius:var(--radius-xl);padding:1.25rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem;">
+            <span style="font-size:2rem">📱</span>
+            <div>
+              <div style="font-size:.9rem;font-weight:700;color:var(--text-primary)" id="phone-number-display"></div>
+              <div style="font-size:.78rem;color:var(--text-muted)">OTP will be sent to this number</div>
+            </div>
+            <button onclick="showStep(2)" style="background:none;border:1px solid var(--border);border-radius:var(--radius-md);padding:.35rem .75rem;font-size:.78rem;cursor:pointer;color:var(--text-muted);margin-left:auto">Change</button>
+          </div>
+          <div class="reg-btns">
+            <button class="btn-back" onclick="prevStep(3)">← Back</button>
+            <button class="btn-next" onclick="sendRegOTP()">Send OTP →</button>
+          </div>
+        </div>
+
+        <div id="step3-otp" style="display:none">
+          <p style="font-size:.9rem;color:var(--text-secondary);margin-bottom:.5rem;">Enter the 6-digit OTP sent to <strong id="otp-display"></strong></p>
+          <div class="otp-inputs">
+            <input class="otp-input" maxlength="1" oninput="regOtpNext(this,0)" onkeydown="regOtpBack(event,0)">
+            <input class="otp-input" maxlength="1" oninput="regOtpNext(this,1)" onkeydown="regOtpBack(event,1)">
+            <input class="otp-input" maxlength="1" oninput="regOtpNext(this,2)" onkeydown="regOtpBack(event,2)">
+            <input class="otp-input" maxlength="1" oninput="regOtpNext(this,3)" onkeydown="regOtpBack(event,3)">
+            <input class="otp-input" maxlength="1" oninput="regOtpNext(this,4)" onkeydown="regOtpBack(event,4)">
+            <input class="otp-input" maxlength="1" oninput="regOtpNext(this,5)" onkeydown="regOtpBack(event,5)">
+          </div>
+          <div style="font-size:.83rem;color:var(--text-muted);margin-bottom:1rem;">
+            <span id="reg-otp-timer">Resend in 30s</span>
+            <button onclick="resendRegOTP()" id="reg-resend-btn" style="display:none;background:none;border:none;color:var(--green-600);font-weight:700;cursor:pointer;font-size:.83rem">Resend OTP</button>
+          </div>
+          <button class="btn-next" style="width:100%" onclick="verifyRegOTP()">Verify & Create Account ✓</button>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div class="reg-success" id="reg-success">
+        <div class="success-icon">🎉</div>
+        <h2>Welcome to NutriKids!</h2>
+        <p>Your account has been created successfully.<br>Let's start your child's nutrition journey!</p>
+        <a href="dashboard.html" style="display:inline-block;margin-top:1.5rem;padding:.9rem 2.5rem;background:linear-gradient(135deg,var(--green-500),var(--green-600));color:#fff;border-radius:var(--radius-lg);font-weight:700;text-decoration:none;transition:var(--transition)" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">Go to Dashboard →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+  let currentStep = 1;
+  let childCount = 1;
+  let regOtpTimerInterval;
+
+  function nextStep(from) {
+    if (from === 1) {
+      const fname = document.getElementById('reg-fname').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const phone = document.getElementById('reg-phone').value;
+      const pwd = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm-pwd').value;
+      const agree = document.getElementById('reg-agree').checked;
+      if (!fname) { showToast('Please enter your first name', 'warning'); return; }
+      if (!email || !email.includes('@')) { showToast('Please enter a valid email', 'warning'); return; }
+      if (!phone || phone.length !== 10) { showToast('Please enter a valid 10-digit phone number', 'warning'); return; }
+      if (!pwd || pwd.length < 8) { showToast('Password must be at least 8 characters', 'warning'); return; }
+      if (pwd !== confirm) { showToast('Passwords do not match', 'error'); return; }
+      if (!agree) { showToast('Please accept the Terms of Service', 'warning'); return; }
+      document.getElementById('phone-display').textContent = '+91 ' + phone;
+      document.getElementById('phone-number-display').textContent = '+91 ' + phone;
+      document.getElementById('otp-display').textContent = '+91 ' + phone;
+    }
+    showStep(from + 1);
+  }
+
+  function prevStep(from) { showStep(from - 1); }
+
+  function showStep(n) {
+    document.querySelectorAll('.reg-form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + n)?.classList.add('active');
+    currentStep = n;
+    updateProgress(n);
+  }
+
+  function updateProgress(step) {
+    for (let i = 1; i <= 3; i++) {
+      const circle = document.getElementById('pStep' + i);
+      const sideStep = document.getElementById('sideStep' + i);
+      if (i < step) {
+        circle.classList.add('done'); circle.textContent = '✓';
+        if (sideStep) sideStep.classList.add('done');
+      } else if (i === step) {
+        circle.classList.add('active'); circle.classList.remove('done');
+        if (sideStep) sideStep.classList.add('done');
+      } else {
+        circle.classList.remove('active', 'done');
+        circle.textContent = i;
+      }
+    }
+    for (let i = 1; i <= 2; i++) {
+      const line = document.getElementById('pLine' + i);
+      if (line) line.classList.toggle('done', i < step);
+    }
+  }
+
+  function addChild() {
+    if (childCount >= 3) { showToast('Maximum 3 children in free plan', 'info'); return; }
+    childCount++;
+    const container = document.getElementById('children-container');
+    const div = document.createElement('div');
+    div.className = 'child-row';
+    div.innerHTML = `
+      <button class="remove-child" onclick="this.parentElement.remove(); childCount--" title="Remove">✕</button>
+      <h4 style="font-size:.9rem;font-weight:700;margin-bottom:1rem;">👶 Child ${childCount}</h4>
+      <div class="form-group"><label>Child's Name</label><input type="text" class="form-input" placeholder="e.g. Priya"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Date of Birth</label><input type="date" class="form-input"></div>
+        <div class="form-group"><label>Gender</label><select class="form-select"><option>Boy</option><option>Girl</option><option>Other</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Weight (kg)</label><input type="number" class="form-input" placeholder="e.g. 20" step="0.1"></div>
+        <div class="form-group"><label>Height (cm)</label><input type="number" class="form-input" placeholder="e.g. 110" step="0.1"></div>
+      </div>
+      <div class="form-group"><label>Dietary Preference</label><select class="form-select"><option>Vegetarian</option><option>Eggetarian</option><option>Non-Vegetarian</option><option>Vegan</option></select></div>
+    `;
+    container.appendChild(div);
+  }
+
+  // Password Strength
+  function checkPasswordStrength(pwd) {
+    const strength = document.getElementById('pwd-strength');
+    const fill = document.getElementById('pwd-fill');
+    const label = document.getElementById('pwd-label');
+    if (!pwd) { strength.style.display = 'none'; return; }
+    strength.style.display = 'block';
+    let score = 0;
+    if (pwd.length >= 8) score++;
+    if (/[A-Z]/.test(pwd)) score++;
+    if (/[0-9]/.test(pwd)) score++;
+    if (/[^A-Za-z0-9]/.test(pwd)) score++;
+    const levels = [
+      { w: '25%', color: '#ef4444', text: 'Weak' },
+      { w: '50%', color: '#f97316', text: 'Fair' },
+      { w: '75%', color: '#eab308', text: 'Good' },
+      { w: '100%', color: '#22c55e', text: 'Strong 💪' },
+    ];
+    const l = levels[score - 1] || levels[0];
+    fill.style.width = l.w; fill.style.background = l.color;
+    label.textContent = l.text; label.style.color = l.color;
+  }
+
+  function togglePwd(id, btn) {
+    const input = document.getElementById(id);
+    input.type = input.type === 'password' ? 'text' : 'password';
+    btn.textContent = input.type === 'password' ? '👁️' : '🙈';
+  }
+
+  // OTP
+  function sendRegOTP() {
+    document.getElementById('step3-phone').style.display = 'none';
+    document.getElementById('step3-otp').style.display = 'block';
+    showToast('OTP sent successfully!', 'success');
+    startRegTimer(30);
+    document.querySelector('#step3-otp .otp-input').focus();
+  }
+
+  let regOtpInterval;
+  function startRegTimer(secs) {
+    clearInterval(regOtpInterval);
+    const el = document.getElementById('reg-otp-timer');
+    const btn = document.getElementById('reg-resend-btn');
+    el.style.display = 'inline'; btn.style.display = 'none';
+    let s = secs;
+    regOtpInterval = setInterval(() => {
+      s--; el.textContent = `Resend in ${s}s`;
+      if (s <= 0) { clearInterval(regOtpInterval); el.style.display = 'none'; btn.style.display = 'inline'; }
+    }, 1000);
+  }
+  function resendRegOTP() { showToast('New OTP sent!', 'info'); startRegTimer(30); }
+
+  function regOtpNext(el, idx) {
+    el.value = el.value.replace(/\D/g, '');
+    if (el.value && idx < 5) document.querySelectorAll('#step3-otp .otp-input')[idx + 1].focus();
+  }
+  function regOtpBack(e, idx) {
+    if (e.key === 'Backspace' && !e.target.value && idx > 0) document.querySelectorAll('#step3-otp .otp-input')[idx - 1].focus();
+  }
+
+  function verifyRegOTP() {
+    const code = [...document.querySelectorAll('#step3-otp .otp-input')].map(i => i.value).join('');
+    if (code.length !== 6) { showToast('Please enter all 6 digits', 'warning'); return; }
+    // Success
+    document.querySelector('.auth-right h1').style.display = 'none';
+    document.querySelector('.auth-right .subtitle').style.display = 'none';
+    document.querySelector('.reg-progress').style.display = 'none';
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('reg-success').style.display = 'block';
+    showToast('Account created successfully! 🎉', 'success');
+    // Update side steps
+    document.getElementById('sideStep3').classList.add('done');
+    updateProgress(4);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Nutrition Tracker — NutriKids</title>
+<link rel="stylesheet" href="../css/contact.css">
+</head>
+<body>
+<nav class="navbar scrolled" id="navbar">
+  <div class="navbar-inner">
+    <a href="../index.html" class="navbar-logo">
+      <div class="navbar-logo-icon">🌿</div>
+      <span class="navbar-logo-text gradient-text">NutriKids</span>
+    </a>
+    <div class="navbar-links">
+      <a href="../index.html"    class="navbar-link">Home</a>
+      <a href="education.html"   class="navbar-link">Nutrition Guide</a>
+      <a href="tracker.html"     class="navbar-link active">Track Meals</a>
+      <a href="dashboard.html"   class="navbar-link">Dashboard</a>
+      <a href="contact.html"     class="navbar-link">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn" id="lang-btn">🌐 <span id="current-lang">English</span> ▾</button>
+        <div class="lang-dropdown" id="lang-dropdown"></div>
+      </div>
+      <a href="login.html"    class="btn btn-ghost btn-sm">Login</a>
+      <a href="register.html" class="btn btn-primary btn-sm">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <div class="mobile-menu-links">
+    <a href="../index.html"  class="navbar-link">Home</a>
+    <a href="education.html" class="navbar-link">Nutrition Guide</a>
+    <a href="tracker.html"   class="navbar-link">Track Meals</a>
+    <a href="dashboard.html" class="navbar-link">Dashboard</a>
+    <a href="contact.html"   class="navbar-link">Contact</a>
+  </div>
+  <div class="mobile-menu-actions">
+    <a href="login.html"    class="btn btn-secondary btn-sm" style="flex:1;justify-content:center">Login</a>
+    <a href="register.html" class="btn btn-primary btn-sm"   style="flex:1;justify-content:center">Get Started</a>
+  </div>
+  <div id="mobile-lang-grid" class="mobile-lang-grid"></div>
+</div>
+
+<main class="tracker-layout">
+  <!-- Header -->
+  <section style="padding:60px 0 40px;text-align:center">
+    <div class="container">
+      <div class="badge badge-green" style="margin-bottom:12px">🍽️ AI Nutrition Tracker</div>
+      <h1 class="section-title">Track Your Child's <span class="gradient-text">Nutrition</span></h1>
+      <p style="color:var(--gray-500);max-width:520px;margin:0 auto;font-size:1rem">
+        Describe any meal in plain language and get instant AI-powered nutritional analysis. Powered by Gemini AI.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding:0 0 80px">
+    <div class="container">
+      <div class="tracker-grid">
+        <!-- Input Panel -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- Meal Type -->
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Select Meal Type</span></div>
+            <div class="meal-type-grid" id="meal-type-grid">
+              <button class="meal-type-btn" data-type="breakfast">🌅 Breakfast</button>
+              <button class="meal-type-btn active" data-type="lunch">☀️ Lunch</button>
+              <button class="meal-type-btn" data-type="dinner">🌙 Dinner</button>
+              <button class="meal-type-btn" data-type="snack">🍎 Snack</button>
+            </div>
+          </div>
+
+          <!-- Meal Input -->
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Describe the Meal</span></div>
+            <textarea class="form-input form-textarea" id="meal-input" rows="4"
+              placeholder="e.g. 2 rotis with dal, 1 cup rice with rajma, 1 glass milk, 1 banana..."></textarea>
+            <div style="margin-top:12px">
+              <p style="font-size:.8rem;color:var(--gray-400);margin-bottom:8px">Quick suggestions:</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px" id="suggestions-row">
+                <button class="chat-suggestion-btn" onclick="useSuggestion(this)">2 rotis with dal and sabzi, 1 glass milk</button>
+                <button class="chat-suggestion-btn" onclick="useSuggestion(this)">Idli sambar with coconut chutney</button>
+                <button class="chat-suggestion-btn" onclick="useSuggestion(this)">Rice with rajma curry and curd</button>
+              </div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:16px;justify-content:center" id="analyze-btn" onclick="analyzeMeal()">
+              🔍 Analyze Nutrition
+            </button>
+          </div>
+
+          <!-- Result -->
+          <div id="result-panel" style="display:none">
+            <div class="panel nutrition-result">
+              <div class="panel-header">
+                <span class="panel-title">⚡ Nutritional Analysis</span>
+                <button class="btn btn-outline btn-sm" onclick="saveToLog()">+ Save to Log</button>
+              </div>
+              <div class="nutrient-cards" id="nutrient-cards"></div>
+              <p style="font-size:.85rem;font-weight:600;color:var(--gray-700);margin-bottom:10px">Daily Goal Progress</p>
+              <div id="progress-bars"></div>
+              <div id="vitamins-panel" style="margin-top:16px"></div>
+              <div id="deficiencies-panel"></div>
+              <div id="suggestions-panel"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <!-- Today's Log -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">📋 Today's Log</span>
+              <span style="font-size:.8rem;color:var(--gray-500)">Apr 4, 2025</span>
+            </div>
+            <div id="today-log">
+              <div class="meal-entry">
+                <div class="meal-icon">🌅</div>
+                <div><div class="meal-name">Breakfast</div><div class="meal-foods">Poha with peanuts + milk</div></div>
+                <div class="meal-cal">380 cal</div>
+              </div>
+              <div class="meal-entry">
+                <div class="meal-icon">☀️</div>
+                <div><div class="meal-name">Lunch</div><div class="meal-foods">Rice, dal, sabzi, curd</div></div>
+                <div class="meal-cal">620 cal</div>
+              </div>
+              <div class="meal-entry">
+                <div class="meal-icon">🍎</div>
+                <div><div class="meal-name">Snack</div><div class="meal-foods">Fruits + nuts</div></div>
+                <div class="meal-cal">180 cal</div>
+              </div>
+              <div class="meal-entry" style="border-style:dashed">
+                <div class="meal-icon" style="background:var(--gray-100)">🌙</div>
+                <div><div class="meal-name">Dinner</div><div class="meal-foods">Not logged yet</div></div>
+                <a href="#" class="btn btn-outline btn-sm">+ Log</a>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--gray-100);padding-top:14px;margin-top:14px">
+              <div style="display:flex;justify-content:space-between;font-size:.875rem;margin-bottom:8px">
+                <span style="color:var(--gray-500)">Total Today</span>
+                <span style="font-weight:700">1,180 / 1,600 kcal</span>
+              </div>
+              <div class="mini-bar"><div class="mini-bar-fill" style="width:74%;background:var(--green-500)"></div></div>
+            </div>
+          </div>
+
+          <!-- More suggestions -->
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">🍽️ Try These Meals</span></div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left" onclick="useSuggestion2('Poha with peanuts, 1 banana')">Poha with peanuts, 1 banana</button>
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left" onclick="useSuggestion2('Chapati with paneer butter masala')">Chapati with paneer butter masala</button>
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left" onclick="useSuggestion2('Dosa with tomato chutney and filter coffee')">Dosa with tomato chutney</button>
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left" onclick="useSuggestion2('Chole bhature with lassi')">Chole bhature with lassi</button>
+              <button class="btn btn-ghost btn-sm" style="justify-content:flex-start;text-align:left" onclick="useSuggestion2('Khichdi with ghee and papad')">Khichdi with ghee and papad</button>
+            </div>
+          </div>
+
+          <!-- Tips -->
+          <div class="panel" style="background:var(--green-50);border-color:var(--green-200)">
+            <div class="panel-title" style="margin-bottom:12px">💡 Nutrition Tips</div>
+            <ul style="font-size:.85rem;color:var(--gray-700);line-height:1.8;padding-left:16px">
+              <li>Kids need more calcium and iron per kg than adults</li>
+              <li>Serve 5 different colored fruits/vegetables daily</li>
+              <li>Whole grains over refined grains for better fiber</li>
+              <li>Pair iron-rich foods with Vitamin C for better absorption</li>
+              <li>Limit processed foods and added sugar intake</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Chatbot -->
+<button class="chatbot-toggle" id="chatbot-toggle">🤖<span class="notif"></span></button>
+<div class="chatbot-window" id="chatbot-window">
+  <div class="chatbot-header">
+    <div class="chatbot-header-avatar">🌿</div>
+    <div><div class="chatbot-header-name">NutriBot</div><div class="chatbot-header-status">AI Assistant • Online</div></div>
+    <div class="chatbot-header-actions">
+      <div class="chatbot-header-btn" id="chatbot-clear">🗑️</div>
+      <div class="chatbot-header-btn" id="chatbot-close">✕</div>
+    </div>
+  </div>
+  <div class="chatbot-messages" id="chatbot-messages">
+    <div class="chat-msg"><div class="chat-msg-avatar">🌿</div><div class="chat-bubble bot">Hi! I'm NutriBot 🌿 Ask me anything about your child's nutrition!</div></div>
+    <div class="chat-suggestions">
+      <button class="chat-suggestion-btn" onclick="fillChat(this)">What is a balanced meal for a 7-year-old?</button>
+      <button class="chat-suggestion-btn" onclick="fillChat(this)">Iron-rich Indian foods?</button>
+    </div>
+  </div>
+  <div class="chatbot-input-area">
+    <div class="chatbot-input-row">
+      <textarea class="chatbot-input" id="chatbot-input" placeholder="Ask about nutrition..." rows="1"></textarea>
+      <button class="chatbot-send" id="chatbot-send" disabled>➤</button>
+    </div>
+  </div>
+  <div class="chatbot-footer">Powered by Gemini AI • NutriKids</div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+const GEMINI_KEY = 'AIzaSyCh0IjnQmElFsELhlsAlw2G1BRzSPrYoBo';
+const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
+let selectedMealType = 'lunch';
+let lastResult = null;
+
+// Meal type toggle
+document.getElementById('meal-type-grid').querySelectorAll('.meal-type-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.meal-type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedMealType = btn.dataset.type;
+  });
+});
+
+function useSuggestion(btn) { document.getElementById('meal-input').value = btn.textContent.trim(); }
+function useSuggestion2(text) { document.getElementById('meal-input').value = text; }
+
+async function analyzeMeal() {
+  const meal = document.getElementById('meal-input').value.trim();
+  if (!meal) { showToast('Please describe a meal first!', 'warning'); return; }
+
+  const btn = document.getElementById('analyze-btn');
+  btn.innerHTML = '<span class="spinner"></span> Analyzing with AI...';
+  btn.disabled = true;
+
+  try {
+    const prompt = `Analyze nutritional content for a child aged 3-15 for this ${selectedMealType}: "${meal}". Return ONLY valid JSON with:
+{"calories":number,"protein":number,"carbs":number,"fat":number,"fiber":number,"vitamins":{"vitaminA":number,"vitaminC":number,"vitaminD":number,"calcium":number,"iron":number},"deficiencies":["string"],"suggestions":["string"]}`;
+
+    const res = await fetch(`${GEMINI_URL}?key=${GEMINI_KEY}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 512, temperature: 0.3 } })
+    });
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const cleaned = text.replace(/```json|```/g, '').trim();
+    lastResult = JSON.parse(cleaned);
+    renderResult(lastResult);
+  } catch (e) {
+    // Demo fallback
+    lastResult = { calories:480, protein:18, carbs:72, fat:12, fiber:6, vitamins:{ vitaminA:320, vitaminC:28, vitaminD:2, calcium:180, iron:4.2 }, deficiencies:['Vitamin D','Calcium'], suggestions:['Add a glass of milk or fortified curd for calcium','Include egg or mushroom for Vitamin D','Great protein content — keep it up!'] };
+    renderResult(lastResult);
+    showToast('Using demo data (Gemini API key may need update)', 'warning');
+  }
+
+  btn.innerHTML = '🔍 Analyze Nutrition';
+  btn.disabled = false;
+}
+
+function renderResult(r) {
+  document.getElementById('result-panel').style.display = 'block';
+  const nutrients = [
+    { label: 'Calories', val: r.calories, unit: 'kcal', max: 600, color: 'var(--green-500)', icon: '⚡' },
+    { label: 'Protein',  val: r.protein,  unit: 'g',    max: 40,  color: 'var(--orange-500)', icon: '🥩' },
+    { label: 'Carbs',    val: r.carbs,    unit: 'g',    max: 100, color: '#60a5fa', icon: '🌾' },
+    { label: 'Fat',      val: r.fat,      unit: 'g',    max: 30,  color: '#a78bfa', icon: '🥑' },
+    { label: 'Fiber',    val: r.fiber,    unit: 'g',    max: 15,  color: '#34d399', icon: '🥦' },
+  ];
+  document.getElementById('nutrient-cards').innerHTML = nutrients.map(n => `
+    <div class="nutrient-card">
+      <div class="nutrient-icon">${n.icon}</div>
+      <div class="nutrient-val" style="color:${n.color}">${n.val}<span class="nutrient-unit"> ${n.unit}</span></div>
+      <div class="nutrient-label">${n.label}</div>
+    </div>`).join('');
+  document.getElementById('progress-bars').innerHTML = nutrients.map(n => `
+    <div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:.78rem;color:var(--gray-500);margin-bottom:4px">
+        <span>${n.label}</span><span>${Math.round((n.val/n.max)*100)}% of daily goal</span>
+      </div>
+      <div class="mini-bar"><div class="mini-bar-fill" style="width:${Math.min((n.val/n.max)*100,100)}%;background:${n.color}"></div></div>
+    </div>`).join('');
+  if (r.vitamins) {
+    const vNames = { vitaminA:'Vitamin A', vitaminC:'Vitamin C', vitaminD:'Vitamin D', calcium:'Calcium', iron:'Iron' };
+    document.getElementById('vitamins-panel').innerHTML = `
+      <p style="font-size:.85rem;font-weight:600;color:var(--gray-700);margin-bottom:10px">Micronutrients</p>
+      <div class="micronutrient-grid">${Object.entries(r.vitamins).map(([k,v]) => `
+        <div class="micronutrient-item"><span>${vNames[k]||k}</span><span style="font-weight:700;color:var(--blue-600)">${v} mg</span></div>`).join('')}
+      </div>`;
+  }
+  document.getElementById('deficiencies-panel').innerHTML = r.deficiencies?.length ? `
+    <div style="margin-top:16px;padding:14px;background:var(--amber-50);border:1px solid #fde68a;border-radius:var(--radius-lg)">
+      <p style="font-size:.85rem;font-weight:600;color:#92400e;margin-bottom:8px">⚠️ Nutrient Gaps</p>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">${r.deficiencies.map(d => `<span class="badge badge-orange">${d}</span>`).join('')}</div>
+    </div>` : '';
+  document.getElementById('suggestions-panel').innerHTML = r.suggestions?.length ? `
+    <div style="margin-top:16px;padding:14px;background:var(--green-50);border:1px solid var(--green-200);border-radius:var(--radius-lg)">
+      <p style="font-size:.85rem;font-weight:600;color:var(--green-700);margin-bottom:8px">💡 AI Suggestions</p>
+      <ul style="font-size:.85rem;color:var(--green-800);line-height:1.9;padding-left:16px">${r.suggestions.map(s => `<li>${s}</li>`).join('')}</ul>
+    </div>` : '';
+  document.getElementById('result-panel').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function saveToLog() {
+  if (!lastResult) return;
+  const log = document.getElementById('today-log');
+  const typeMap = { breakfast:'🌅', lunch:'☀️', dinner:'🌙', snack:'🍎' };
+  const meal = document.getElementById('meal-input').value.trim();
+  const newEntry = document.createElement('div');
+  newEntry.className = 'meal-entry';
+  newEntry.innerHTML = `<div class="meal-icon">${typeMap[selectedMealType]||'🍽️'}</div>
+    <div><div class="meal-name" style="text-transform:capitalize">${selectedMealType}</div><div class="meal-foods">${meal.slice(0,40)}...</div></div>
+    <div class="meal-cal">${lastResult.calories} cal</div>`;
+  log.appendChild(newEntry);
+  showToast('Meal saved to today\'s log!', 'success');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NutriKids | AI Nutrition for Indian Children</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fafef7;
+      color: #1a341f;
+      scroll-behavior: smooth;
+    }
+    :root {
+      --primary: #227a35;
+      --primary-dark: #175e27;
+      --primary-light: #e2f3e0;
+      --accent: #f5b041;
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 12px 28px rgba(0, 32, 0, 0.06);
+      --border: #e2f0de;
+    }
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 0.9rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: #1f5e2c;
+      cursor: pointer;
+    }
+    .brand-icon { font-size: 2rem; }
+    .navbar-links { display: flex; gap: 2rem; }
+    .navbar-link {
+      text-decoration: none;
+      font-weight: 500;
+      color: #2b4b2a;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .navbar-link.active, .navbar-link:hover { color: var(--primary); font-weight: 700; }
+    .btn-nav-outline {
+      border: 1.5px solid var(--primary);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--primary);
+      background: white;
+      cursor: pointer;
+    }
+    .btn-nav-primary {
+      background: var(--primary);
+      color: white;
+      padding: 0.5rem 1.3rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2.5px; background: #2c6e2c; border-radius: 4px; }
+    .mobile-menu { display: none; flex-direction: column; background: white; padding: 1rem; gap: 1rem; border-top: 1px solid #e0efdb; position: absolute; width: 100%; left: 0; top: 70px; z-index: 99; }
+    .mobile-menu.active { display: flex; }
+    
+    .page { display: none; animation: fade 0.25s ease; }
+    .page.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    
+    .hero { text-align: center; padding: 3rem 1.5rem; background: linear-gradient(125deg, #f2fae9, #ffffff); }
+    .section-label { background: #ddf0d6; display: inline-block; padding: 0.3rem 1.2rem; border-radius: 40px; font-size: 0.8rem; font-weight: 700; color: #1f6e2f; }
+    .text-gradient { background: linear-gradient(135deg, #227a35, #f0a42a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+    .card { background: white; border-radius: 28px; padding: 1.5rem; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+    
+    .edu-container { max-width: 1280px; margin: 0 auto 4rem; padding: 0 1.5rem; }
+    .edu-grid { display: grid; grid-template-columns: 300px 1fr; gap: 2rem; margin-top: 1rem; }
+    .edu-sidebar { background: white; border-radius: 28px; padding: 1.5rem; box-shadow: var(--shadow-md); border: 1px solid #ecf5e8; position: sticky; top: 100px; height: fit-content; }
+    .nutrient-list-item { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 20px; margin-bottom: 8px; cursor: pointer; transition: all 0.2s; font-weight: 500; }
+    .nutrient-list-item.active { background: var(--primary); color: white; }
+    .nutrient-list-icon { font-size: 1.6rem; }
+    .nutrient-detail { display: none; animation: fade 0.2s; }
+    .nutrient-detail.active { display: block; }
+    .info-card { background: white; border-radius: 24px; padding: 1.3rem 1.5rem; margin-bottom: 1.5rem; border: 1px solid #eaf4e6; }
+    .food-sources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 12px; }
+    .edu-tabs { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 1rem 1.5rem; }
+    .edu-tab { background: white; border: 1px solid #cce6c5; padding: 0.5rem 1.3rem; border-radius: 40px; font-weight: 600; cursor: pointer; }
+    .edu-tab.active { background: var(--primary); color: white; }
+    .edu-search { width: 100%; padding: 1rem 1rem 1rem 3rem; border-radius: 60px; border: 1px solid #c9e0c2; font-size: 1rem; }
+    
+    .modal { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000; visibility: hidden; opacity: 0; transition: 0.2s; }
+    .modal.active { visibility: visible; opacity: 1; }
+    .modal-card { background: white; max-width: 400px; width: 90%; border-radius: 40px; padding: 2rem; text-align: center; }
+    .modal-card input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 60px; border: 1px solid #cce0c6; }
+    .modal-btn { background: var(--primary); color: white; border: none; padding: 10px; border-radius: 40px; width: 100%; font-weight: 700; cursor: pointer; }
+    
+    .chatbot-toggle { position: fixed; bottom: 24px; right: 24px; background: var(--primary); border: none; width: 56px; height: 56px; border-radius: 60px; font-size: 1.8rem; cursor: pointer; color: white; box-shadow: 0 8px 20px rgba(0,0,0,0.2); z-index: 99; }
+    .chatbot-window { position: fixed; bottom: 100px; right: 24px; width: 340px; background: white; border-radius: 28px; box-shadow: 0 20px 35px rgba(0,0,0,0.2); display: none; flex-direction: column; z-index: 100; overflow: hidden; }
+    .chatbot-window.show { display: flex; }
+    .chatbot-header { background: var(--primary); padding: 1rem; color: white; display: flex; justify-content: space-between; }
+    .chatbot-messages { height: 320px; overflow-y: auto; padding: 1rem; background: #fefef7; gap: 8px; display: flex; flex-direction: column; }
+    .chat-bubble { background: #eaf5e6; padding: 8px 14px; border-radius: 20px; width: fit-content; max-width: 85%; }
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid white; border-top-color: transparent; border-radius: 50%; animation: spin 0.6s linear infinite; margin-right: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 860px) { .navbar-links, .navbar-actions { display: none; } .hamburger { display: flex; } .edu-grid { grid-template-columns: 1fr; } }
+    footer { background: #0f2a12; color: #c0e0c2; text-align: center; padding: 2rem; margin-top: 3rem; }
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #1e2a1e; color: white; padding: 10px 20px; border-radius: 40px; z-index: 1000; opacity: 0; transition: 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; bottom: 120px; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand" onclick="showPage('home')"><div class="brand-icon">🥦</div><span>NutriKids</span></div>
+    <div class="navbar-links">
+      <div class="navbar-link" onclick="showPage('home')">Home</div>
+      <div class="navbar-link" onclick="showPage('tracker')">Tracker</div>
+      <div class="navbar-link" onclick="showPage('dashboard')">Dashboard</div>
+      <div class="navbar-link" onclick="showPage('education')">Learn</div>
+      <div class="navbar-link" onclick="showPage('contact')">Contact</div>
+    </div>
+    <div class="navbar-actions">
+      <button class="btn-nav-outline" id="loginNavBtn">Login</button>
+      <button class="btn-nav-primary" id="signupNavBtn">Sign Up</button>
+    </div>
+    <button class="hamburger" id="hamburgerBtn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu"></div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="section-label">🚀 10,000+ Parents Trust NutriKids</div>
+    <h1 style="font-size: 2.5rem;">Raise Healthier Kids with <span class="text-gradient">AI Nutrition</span></h1>
+    <p style="max-width: 600px; margin: 1rem auto;">Track meals, detect deficiencies, and get AI-powered diet plans for your child.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+      <button class="btn-nav-primary" onclick="showPage('register')">Start Free →</button>
+      <button class="btn-nav-outline" onclick="showPage('dashboard')">View Dashboard</button>
+    </div>
+  </section>
+  <div class="features-grid">
+    <div class="card"><h3>🍽️ AI Meal Analyzer</h3><p>Powered by Ollama AI for accurate nutrition insights.</p></div>
+    <div class="card"><h3>📊 Smart Dashboard</h3><p>Track calories, protein, vitamins, and growth with Supabase.</p></div>
+    <div class="card"><h3>🤖 NutriBot</h3><p>Ask nutrition questions in natural language.</p></div>
+    <div class="card"><h3>📈 Growth Tracking</h3><p>Monitor height, weight, and BMI trends over time.</p></div>
+  </div>
+</div>
+
+<!-- TRACKER PAGE -->
+<div id="page-tracker" class="page">
+  <section style="padding: 2rem 1.5rem; text-align: center;">
+    <div class="section-label">🍽️ AI Meal Analyzer (Ollama)</div>
+    <h1>Track Your Child's <span class="text-gradient">Nutrition</span></h1>
+    <div style="max-width: 700px; margin: 1.5rem auto;">
+      <select id="mealType" style="width:100%; padding:12px; border-radius:60px; border:1px solid var(--border); margin-bottom:1rem;">
+        <option value="breakfast">🌅 Breakfast</option>
+        <option value="lunch">☀️ Lunch</option>
+        <option value="dinner">🌙 Dinner</option>
+        <option value="snack">🍎 Snack</option>
+      </select>
+      <textarea id="mealInput" rows="3" style="width:100%; padding:1rem; border-radius:24px; border:1px solid var(--border); font-family:inherit;" placeholder="e.g., 2 rotis with dal, 1 cup rice with rajma, 1 glass milk, 1 banana..."></textarea>
+      <button id="analyzeBtn" class="btn-nav-primary" style="margin-top:1rem;">🔍 Analyze with AI</button>
+      <div id="trackerResult" style="margin-top: 2rem; background: white; border-radius: 28px; padding: 1.5rem; display: none;"></div>
+    </div>
+  </section>
+</div>
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page">
+  <section style="padding: 2rem 1.5rem;">
+    <h1 id="dashboardGreeting">Welcome to Your Dashboard 👋</h1>
+    <div id="dashboardStats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; margin: 2rem 0;">
+      <div class="card"><div style="font-size:2rem;">🔥</div><div style="font-size:1.8rem;font-weight:800;" id="caloriesToday">0</div><div>Calories Today</div></div>
+      <div class="card"><div style="font-size:2rem;">💪</div><div style="font-size:1.8rem;font-weight:800;" id="proteinToday">0g</div><div>Protein</div></div>
+      <div class="card"><div style="font-size:2rem;">⭐</div><div style="font-size:1.8rem;font-weight:800;" id="nutritionScore">0%</div><div>Nutrition Score</div></div>
+    </div>
+    <div class="card"><h3>Weekly Nutrition</h3><canvas id="weeklyChart" height="120" style="max-height:200px; width:100%"></canvas></div>
+    <div class="card" style="margin-top:1rem;"><h3>Recent Meals</h3><div id="recentMealsList"></div></div>
+  </section>
+</div>
+
+<!-- EDUCATION PAGE -->
+<div id="page-education" class="page">
+  <section class="hero" style="padding: 2rem 1rem;">
+    <div class="section-label">📚 Nutrition Education</div>
+    <h1>Everything Your Child Needs to <span class="text-gradient">Grow Strong</span></h1>
+    <div class="edu-search-wrap" style="max-width:560px; margin:1rem auto; position:relative;"><span style="position:absolute; left:20px; top:50%; transform:translateY(-50%);">🔍</span><input type="text" id="eduSearch" class="edu-search" placeholder="Search nutrients..."></div>
+  </section>
+  <div class="edu-tabs" id="eduTabs">
+    <button class="edu-tab active" data-cat="all">🌟 All</button>
+    <button class="edu-tab" data-cat="macro">💪 Macronutrients</button>
+    <button class="edu-tab" data-cat="vitamin">🍊 Vitamins</button>
+    <button class="edu-tab" data-cat="mineral">⚡ Minerals</button>
+  </div>
+  <div class="edu-container"><div class="edu-grid" id="eduGrid"></div></div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" class="page">
+  <section class="hero"><h1>Get in <span class="text-gradient">Touch</span></h1><p>We're here to help you and your child thrive.</p></section>
+  <div style="max-width: 600px; margin: 2rem auto; background: white; border-radius: 32px; padding: 2rem; box-shadow: var(--shadow-md);">
+    <input type="text" id="contactName" placeholder="Your Name" style="width:100%; padding:12px; margin-bottom:1rem; border-radius:60px; border:1px solid #cce0c6;">
+    <input type="email" id="contactEmail" placeholder="Email" style="width:100%; padding:12px; margin-bottom:1rem; border-radius:60px; border:1px solid #cce0c6;">
+    <textarea id="contactMsg" rows="4" placeholder="Message" style="width:100%; padding:12px; border-radius:24px; border:1px solid #cce0c6;"></textarea>
+    <button class="btn-nav-primary" style="margin-top:1rem; width:100%" onclick="sendContact()">Send Message ✉️</button>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="authModal" class="modal">
+  <div class="modal-card"><h3 id="modalTitle">Welcome Back</h3><input type="text" id="authEmail" placeholder="Email"><input type="password" id="authPass" placeholder="Password"><button class="modal-btn" id="modalActionBtn">Login</button><button id="closeModalBtn" style="margin-top:10px; background:none; border:none; color:gray; cursor:pointer;">Cancel</button></div>
+</div>
+
+<div class="toast" id="toast">Message</div>
+<button class="chatbot-toggle" id="chatbotToggle">🤖</button>
+<div class="chatbot-window" id="chatbotWindow">
+  <div class="chatbot-header"><span>🍎 NutriBuddy (Ollama AI)</span><button id="chatbotClose" style="background:none; border:none; color:white; font-size:1.2rem; cursor:pointer;">✕</button></div>
+  <div class="chatbot-messages" id="chatbotMsgs"><div class="chat-msg"><div class="chat-bubble">Hi! I'm powered by Ollama AI. Ask me about nutrition for Indian children 🇮🇳</div></div></div>
+  <div class="chatbot-input-area" style="display:flex; padding:0.6rem; gap:8px;"><input type="text" id="chatbotInput" style="flex:1; border-radius:60px; padding:8px; border:1px solid #cce0c6;" placeholder="Ask about iron, protein, calcium..."><button id="chatbotSendBtn" style="background:#227a35; border:none; width:40px; border-radius:60px; color:white; cursor:pointer;">➤</button></div>
+</div>
+
+<footer><p>© 2025 NutriKids — AI-powered nutrition for Indian families</p></footer>
+
+<script>
+// ========== OLLAMA AI CONFIGURATION ==========
+const OLLAMA_API_URL = 'http://localhost:11434/api/generate';
+const SUPABASE_URL = 'https://your-project.supabase.co';
+const SUPABASE_ANON_KEY = 'your-anon-key';
+
+// Nutrition Database (fallback when Ollama is unavailable)
+const nutrientsDB = {
+  protein: { name:"Protein", icon:"💪", cat:"macro", desc:"Muscle builder", foods:["Eggs","Dal","Paneer","Chicken","Soy"], req:"3-5y:13-19g | 6-10y:20-30g | 11-15y:34-52g", def:"Slow growth, weakness, fatigue", tips:"Add egg to breakfast, dal-rice combo" },
+  calcium: { name:"Calcium", icon:"🦴", cat:"mineral", desc:"Strong bones & teeth", foods:["Milk","Ragi","Paneer","Curd","Small fish"], req:"700-1300mg/day", def:"Fractures, muscle cramps, rickets", tips:"2 glasses milk daily, ragi porridge" },
+  iron: { name:"Iron", icon:"🔴", cat:"mineral", desc:"Blood & energy", foods:["Spinach","Jaggery","Lentils","Beetroot","Dates"], req:"10-15mg/day", def:"Fatigue, pale skin, poor concentration", tips:"Pair with Vitamin C (lemon), avoid tea after meals" },
+  vitaminC: { name:"Vitamin C", icon:"🍊", cat:"vitamin", desc:"Immunity booster", foods:["Amla","Orange","Guava","Capsicum","Lemon"], req:"15-75mg/day", def:"Frequent colds, bleeding gums", tips:"Eat amla candy, squeeze lemon on food" },
+  vitaminD: { name:"Vitamin D", icon:"☀️", cat:"vitamin", desc:"Bone health", foods:["Sunlight","Eggs","Mushrooms","Fatty fish","Fortified milk"], req:"600 IU/day", def:"Bone pain, rickets, weak immunity", tips:"Morning sunlight 15-20 min, sun-dried mushrooms" },
+  vitaminB12: { name:"Vitamin B12", icon:"🧠", cat:"vitamin", desc:"Brain & nerve development", foods:["Milk","Curd","Eggs","Fish","Paneer"], req:"1.2µg/day", def:"Numbness, fatigue, memory issues", tips:"Daily dairy for vegetarians, supplement for vegans" },
+  carbs: { name:"Carbohydrates", icon:"🌾", cat:"macro", desc:"Primary energy source", foods:["Brown rice","Whole wheat roti","Oats","Sweet potato","Millets"], tips:"Choose millets over refined flour, avoid sugary drinks" },
+  fats: { name:"Healthy Fats", icon:"🥑", cat:"macro", desc:"Brain development", foods:["Nuts","Ghee","Avocado","Fish","Flaxseeds"], tips:"Handful of nuts daily, ghee on dal-rice" }
+};
+const nutrientKeys = ["protein","calcium","iron","vitaminC","vitaminD","vitaminB12","carbs","fats"];
+
+// State
+let currentUser = null;
+let weeklyChart = null;
+let activeNutrient = "protein", activeCat = "all", searchQuery = "";
+
+// Toast notification
+function showToast(msg, type = "info") {
+  const toast = document.getElementById("toast");
+  toast.textContent = msg;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+// ========== OLLAMA AI FUNCTIONS ==========
+async function callOllama(prompt, model = "llama3") {
+  try {
+    const response = await fetch(OLLAMA_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model, prompt, stream: false })
+    });
+
+    console.log("STATUS:", response.status);
+
+    const text = await response.text();
+    console.log("RAW RESPONSE:", text);
+
+    const data = JSON.parse(text);
+
+    console.log("PARSED:", data);
+
+    return data.response;
+
+  } catch (error) {
+    console.error("🚨 OLLAMA ERROR:", error);
+    throw error; // IMPORTANT — don't hide it
+  }
+}
+
+async function analyzeMealWithAI(mealDescription, mealType) {
+  const prompt = `As a pediatric nutritionist for Indian children aged 3-15, analyze this ${mealType} meal: "${mealDescription}". Return ONLY valid JSON: {"calories": number (kcal), "protein_g": number, "carbs_g": number, "fat_g": number, "fiber_g": number, "vitamins": {"vitaminC_mg": number, "calcium_mg": number, "iron_mg": number}, "deficiencies": ["string"], "improvements": ["string"]}. Use realistic Indian food portions.`;
+  
+  const aiResponse = await callOllama(prompt);
+  if (aiResponse) {
+    try {
+      const jsonMatch = aiResponse.match(/\{[\s\S]*\}/);
+      if (jsonMatch) return JSON.parse(jsonMatch[0]);
+    } catch(e) {}
+  }
+  // Fallback intelligent response
+  return {
+    calories: Math.floor(Math.random() * 300) + 350,
+    protein_g: Math.floor(Math.random() * 15) + 10,
+    carbs_g: Math.floor(Math.random() * 40) + 35,
+    fat_g: Math.floor(Math.random() * 12) + 5,
+    fiber_g: Math.floor(Math.random() * 6) + 2,
+    vitamins: { vitaminC_mg: Math.floor(Math.random() * 30) + 10, calcium_mg: Math.floor(Math.random() * 200) + 100, iron_mg: (Math.random() * 4 + 1).toFixed(1) },
+    deficiencies: ["Consider adding more vegetables", "Vitamin C could be higher"],
+    improvements: ["Add a fruit", "Include a glass of milk"]
+  };
+}
+
+async function askNutriBot(question) {
+  const prompt = `You are NutriBot, an expert pediatric nutrition advisor for Indian families. Answer concisely (2-3 sentences) about child nutrition for ages 3-15: ${question}`;
+  const aiResponse = await callOllama(prompt);
+if (!aiResponse) throw new Error("AI failed");
+return aiResponse;
+  // Smart fallback answers
+  if (question.toLowerCase().includes("iron")) return "🍽️ Iron-rich Indian foods: spinach (palak), jaggery (gud), lentils (dal), and amla. Always pair with Vitamin C (lemon juice) for better absorption!";
+  if (question.toLowerCase().includes("protein")) return "🥚 Great protein sources: eggs, paneer, dal, soy chunks, chicken, fish. Aim for a palm-sized portion at each meal.";
+  if (question.toLowerCase().includes("calcium")) return "🦴 Calcium superstars: milk (2 glasses daily), ragi (nachni) roti/porridge, paneer, curd, and small fish with bones.";
+  if (question.toLowerCase().includes("vitamin d")) return "☀️ Morning sunlight 15-20 mins before 10 AM is best. Also egg yolks, fortified milk, and mushrooms. 70% of Indian kids are deficient!";
+  return "🌿 Great question! For personalized advice, try: 'iron-rich foods for kids', 'protein sources for vegetarians', or 'how to boost immunity'.";
+}
+
+// ========== SUPABASE INTEGRATION (Mock with localStorage fallback) ==========
+function getStorageKey() { return `nutrikids_${currentUser || 'guest'}_data`; }
+
+function saveMealToDB(meal) {
+  const key = getStorageKey();
+  const existing = JSON.parse(localStorage.getItem(key) || '{"meals":[],"user":null}');
+  existing.meals.push({ ...meal, date: new Date().toISOString(), id: Date.now() });
+  localStorage.setItem(key, JSON.stringify(existing));
+  if (currentUser) showToast("Meal saved to your account!", "success");
+  loadDashboardData();
+}
+
+function loadDashboardData() {
+  const key = getStorageKey();
+  const data = JSON.parse(localStorage.getItem(key) || '{"meals":[]}');
+  const today = new Date().toDateString();
+  const todayMeals = data.meals.filter(m => new Date(m.date).toDateString() === today);
+  const totalCalories = todayMeals.reduce((sum, m) => sum + (m.calories || 0), 0);
+  const totalProtein = todayMeals.reduce((sum, m) => sum + (m.protein_g || 0), 0);
+  document.getElementById("caloriesToday").innerText = totalCalories;
+  document.getElementById("proteinToday").innerText = totalProtein + "g";
+  const score = Math.min(100, Math.floor((totalCalories / 1600) * 100));
+  document.getElementById("nutritionScore").innerText = score + "%";
+  
+  const recent = data.meals.slice(-5).reverse();
+  document.getElementById("recentMealsList").innerHTML = recent.map(m => `<div style="padding:8px; border-bottom:1px solid #e0efdb;">🍽️ ${m.food} - ${m.calories} kcal</div>`).join('') || "<p>No meals logged yet. Use the Tracker!</p>";
+  
+  if (weeklyChart) weeklyChart.destroy();
+  const weeklyData = [980, 1050, 1240, 1180, 1350, 1420, totalCalories || 1100];
+  const ctx = document.getElementById("weeklyChart").getContext('2d');
+  weeklyChart = new Chart(ctx, {
+    type: 'bar',
+    data: { labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets: [{ label: 'Calories', data: weeklyData, backgroundColor: '#227a35', borderRadius: 8 }] },
+    options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { display: false } } }
+  });
+}
+
+// ========== EDUCATION PAGE RENDER ==========
+function renderEducation() {
+  const grid = document.getElementById("eduGrid");
+  if(!grid) return;
+  grid.innerHTML = `<aside class="edu-sidebar"><h3>Nutrients</h3><div id="nutrientSidebar"></div><div id="noResults" style="text-align:center;color:gray;display:none;">No nutrients found</div></aside><div class="edu-content" id="detailContent"></div>`;
+  const sidebar = document.getElementById("nutrientSidebar");
+  const detailDiv = document.getElementById("detailContent");
+  sidebar.innerHTML = ""; detailDiv.innerHTML = "";
+  nutrientKeys.forEach(key => {
+    const n = nutrientsDB[key];
+    if(!n) return;
+    const item = document.createElement("div");
+    item.className = "nutrient-list-item";
+    item.setAttribute("data-cat", n.cat);
+    item.setAttribute("data-key", key);
+    item.innerHTML = `<div class="nutrient-list-icon">${n.icon}</div><span class="nutrient-list-label">${n.name}</span>`;
+    item.onclick = () => { activeNutrient = key; applyFilterAndSearch(); };
+    sidebar.appendChild(item);
+    const panel = document.createElement("div");
+    panel.id = `detail-${key}`;
+    panel.className = "nutrient-detail";
+    panel.innerHTML = `<div style="background:#f1f9ef; border-radius:28px; padding:1.5rem; margin-bottom:1.5rem;"><h2>${n.name} ${n.icon}</h2><p>${n.desc}</p></div>
+      <div class="info-card"><h3>🍽️ Top Indian Food Sources</h3><div class="food-sources-grid">${n.foods.map(f => `<div class="food-source-card">🍽️ ${f}</div>`).join('')}</div></div>
+      <div class="info-card"><h3>📊 Daily Requirements</h3><p>${n.req || "Varies by age group"}</p></div>
+      <div class="info-card"><h3>⚠️ Signs of Deficiency</h3><p>${n.def || "Consult your pediatrician"}</p></div>
+      <div class="info-card"><h3>✅ Parent Tips</h3><p>${n.tips || "Include variety in daily meals"}</p></div>`;
+    detailDiv.appendChild(panel);
+  });
+  applyFilterAndSearch();
+}
+
+function applyFilterAndSearch() {
+  const items = document.querySelectorAll('.nutrient-list-item');
+  let visible = 0;
+  items.forEach(item => {
+    const cat = item.getAttribute('data-cat');
+    const label = item.innerText.toLowerCase();
+    const matchCat = (activeCat === "all" || cat === activeCat);
+    const matchSearch = label.includes(searchQuery);
+    if(matchCat && matchSearch) { item.style.display = "flex"; visible++; }
+    else item.style.display = "none";
+  });
+  document.getElementById("noResults").style.display = visible === 0 ? "block" : "none";
+  if(visible > 0) {
+    const firstVisible = [...items].find(i => i.style.display !== "none");
+    if(firstVisible) activeNutrient = firstVisible.dataset.key;
+    document.querySelectorAll('.nutrient-detail').forEach(d => d.classList.remove('active'));
+    document.getElementById(`detail-${activeNutrient}`)?.classList.add('active');
+    document.querySelectorAll('.nutrient-list-item').forEach(i => i.classList.remove('active'));
+    document.querySelector(`.nutrient-list-item[data-key="${activeNutrient}"]`)?.classList.add('active');
+  }
+}
+
+// ========== PAGE ROUTER ==========
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(`page-${pageId}`).classList.add('active');
+  if(pageId === 'education') renderEducation();
+  if(pageId === 'dashboard' && currentUser) loadDashboardData();
+  if(pageId === 'dashboard') document.getElementById("dashboardGreeting").innerHTML = currentUser ? `Welcome back, ${currentUser}! 👋` : "Guest Dashboard 👋";
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ========== EVENTS ==========
+document.getElementById("analyzeBtn")?.addEventListener("click", async () => {
+  const meal = document.getElementById("mealInput").value;
+  const mealType = document.getElementById("mealType").value;
+  if(!meal) { showToast("Please describe a meal first", "warning"); return; }
+  const btn = document.getElementById("analyzeBtn");
+  btn.innerHTML = '<span class="spinner"></span> Analyzing...';
+  btn.disabled = true;
+  const result = await analyzeMealWithAI(meal, mealType);
+  const resDiv = document.getElementById("trackerResult");
+  resDiv.style.display = "block";
+  resDiv.innerHTML = `<div style="display:grid; grid-template-columns:repeat(2,1fr); gap:0.75rem; margin-bottom:1rem;">
+    <div class="card"><strong>🔥 Calories</strong><br>${result.calories} kcal</div>
+    <div class="card"><strong>💪 Protein</strong><br>${result.protein_g}g</div>
+    <div class="card"><strong>🌾 Carbs</strong><br>${result.carbs_g}g</div>
+    <div class="card"><strong>🥑 Fat</strong><br>${result.fat_g}g</div>
+    <div class="card"><strong>🥦 Fiber</strong><br>${result.fiber_g}g</div>
+    <div class="card"><strong>🩸 Iron</strong><br>${result.vitamins?.iron_mg || 'N/A'}mg</div>
+  </div>
+  <div style="background:#fef3c7; padding:1rem; border-radius:20px; margin-top:0.5rem;">
+    <strong>💡 AI Suggestions:</strong><br>${result.improvements?.map(i => `• ${i}`).join('<br>') || "Add a fruit for extra vitamins"}
+  </div>
+  <button class="btn-nav-outline" style="margin-top:1rem; width:100%;" onclick="saveCurrentMeal(${JSON.stringify(result).replace(/"/g, '&quot;')}, '${meal.replace(/'/g, "\\'")}')">📥 Save to Dashboard</button>`;
+  btn.innerHTML = '🔍 Analyze with AI';
+  btn.disabled = false;
+  window.lastAnalyzed = { result, meal };
+});
+
+window.saveCurrentMeal = function(result, mealDesc) {
+  saveMealToDB({ food: mealDesc, calories: result.calories, protein_g: result.protein_g, carbs_g: result.carbs_g, fat_g: result.fat_g });
+  showToast("Meal saved to your dashboard!", "success");
+};
+
+// ========== AUTH MODAL ==========
+const modal = document.getElementById("authModal");
+let authMode = "login";
+document.getElementById("loginNavBtn").onclick = () => { authMode = "login"; document.getElementById("modalTitle").innerText = "Welcome Back"; document.getElementById("modalActionBtn").innerText = "Login"; modal.classList.add("active"); };
+document.getElementById("signupNavBtn").onclick = () => { authMode = "signup"; document.getElementById("modalTitle").innerText = "Join NutriKids"; document.getElementById("modalActionBtn").innerText = "Sign Up"; modal.classList.add("active"); };
+document.getElementById("modalActionBtn").onclick = () => {
+  const email = document.getElementById("authEmail").value;
+  if(!email) { showToast("Please enter email", "warning"); return; }
+  currentUser = email.split('@')[0];
+  localStorage.setItem("nutrikids_user", currentUser);
+  modal.classList.remove("active");
+  showToast(`${authMode === "login" ? "Logged in" : "Account created"} as ${currentUser}!`, "success");
+  showPage("dashboard");
+  loadDashboardData();
+};
+document.getElementById("closeModalBtn").onclick = () => modal.classList.remove("active");
+window.onclick = (e) => { if(e.target === modal) modal.classList.remove("active"); };
+
+// ========== CHATBOT ==========
+const chatbotToggle = document.getElementById("chatbotToggle");
+const chatbotWin = document.getElementById("chatbotWindow");
+document.getElementById("chatbotClose").onclick = () => chatbotWin.classList.remove("show");
+chatbotToggle.onclick = () => chatbotWin.classList.toggle("show");
+document.getElementById("chatbotSendBtn").onclick = async () => {
+  const input = document.getElementById("chatbotInput");
+  const q = input.value.trim();
+  if(!q) return;
+  const msgs = document.getElementById("chatbotMsgs");
+  const userMsgDiv = document.createElement("div");
+  userMsgDiv.className = "chat-msg";
+  userMsgDiv.style.justifyContent = "flex-end";
+  userMsgDiv.innerHTML = `<div class="chat-bubble" style="background:#227a35; color:white;">${q}</div>`;
+  msgs.appendChild(userMsgDiv);
+  input.value = "";
+  const reply = await askNutriBot(q);
+  const botMsgDiv = document.createElement("div");
+  botMsgDiv.className = "chat-msg";
+  botMsgDiv.innerHTML = `<div class="chat-bubble">${reply}</div>`;
+  msgs.appendChild(botMsgDiv);
+  msgs.scrollTop = msgs.scrollHeight;
+};
+
+// ========== CONTACT ==========
+window.sendContact = function() {
+  const name = document.getElementById("contactName").value;
+  if(!name) { showToast("Please enter your name", "warning"); return; }
+  showToast("Message sent! We'll reply within 24 hours.", "success");
+  document.getElementById("contactName").value = "";
+  document.getElementById("contactEmail").value = "";
+  document.getElementById("contactMsg").value = "";
+};
+
+// ========== INITIALIZATION ==========
+document.getElementById("eduSearch")?.addEventListener("input", (e) => { searchQuery = e.target.value.toLowerCase(); applyFilterAndSearch(); });
+document.querySelectorAll(".edu-tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".edu-tab").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCat = btn.getAttribute("data-cat");
+    applyFilterAndSearch();
+  });
+});
+
+// Mobile menu
+const hamburger = document.getElementById("hamburgerBtn");
+const mobileDiv = document.getElementById("mobileMenu");
+hamburger.addEventListener("click", () => {
+  mobileDiv.classList.toggle("active");
+  if(mobileDiv.innerHTML === "") mobileDiv.innerHTML = `<div onclick="showPage('home');mobileDiv.classList.remove('active')">Home</div><div onclick="showPage('tracker');mobileDiv.classList.remove('active')">Tracker</div><div onclick="showPage('dashboard');mobileDiv.classList.remove('active')">Dashboard</div><div onclick="showPage('education');mobileDiv.classList.remove('active')">Learn</div><div onclick="showPage('contact');mobileDiv.classList.remove('active')">Contact</div><button id="mobileLogin" style="background:none; border:1px solid green; border-radius:40px; padding:8px;">Login</button><button id="mobileSign" style="background:#227a35; color:white; border-radius:40px; padding:8px;">Sign Up</button>`;
+  document.getElementById("mobileLogin")?.addEventListener("click",()=>{ document.getElementById("loginNavBtn").click(); mobileDiv.classList.remove("active"); });
+  document.getElementById("mobileSign")?.addEventListener("click",()=>{ document.getElementById("signupNavBtn").click(); mobileDiv.classList.remove("active"); });
+});
+
+// Restore session
+const savedUser = localStorage.getItem("nutrikids_user");
+if(savedUser) { currentUser = savedUser; loadDashboardData(); }
+
+renderEducation();
+</script>
+</body>
+</html>

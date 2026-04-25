@@ -1,0 +1,304 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   VARIABLES
+========================= */
+:root {
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+
+  --radius: 12px;
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 50%, rgba(249,115,22,0.05) 100%);
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  padding: 16px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.btn-nav-outline {
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+.auth-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  width: 1000px;
+  background: var(--surface);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   LEFT PANEL
+========================= */
+.auth-left {
+  background: linear-gradient(160deg, var(--green-600), var(--green-700));
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-left h2 {
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+}
+
+.auth-left p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.step-item {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.plan-card {
+  background: rgba(255,255,255,0.1);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+/* =========================
+   RIGHT PANEL
+========================= */
+.auth-right {
+  padding: 30px;
+}
+
+.auth-right h1 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+/* =========================
+   PROGRESS BAR
+========================= */
+.reg-progress {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.reg-step {
+  text-align: center;
+  flex: 1;
+}
+
+.reg-step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  margin: auto;
+}
+
+.reg-step-circle.active,
+.reg-step-circle.done {
+  background: var(--green-500);
+  border-color: var(--green-500);
+  color: white;
+}
+
+.reg-step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+}
+
+.reg-step-line.done {
+  background: var(--green-500);
+}
+
+/* =========================
+   FORM
+========================= */
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.form-input,
+.form-select {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.form-input:focus {
+  border-color: var(--green-500);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn-next {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--green-500), var(--green-600));
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-back {
+  padding: 10px;
+  border: 1px solid var(--border);
+  background: none;
+  border-radius: var(--radius);
+}
+
+/* =========================
+   OTP
+========================= */
+.otp-inputs {
+  display: flex;
+  gap: 8px;
+}
+
+.otp-input {
+  flex: 1;
+  text-align: center;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+/* =========================
+   CHILD CARD
+========================= */
+.child-row {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* =========================
+   SUCCESS
+========================= */
+.reg-success {
+  text-align: center;
+  display: none;
+}
+
+.success-icon {
+  font-size: 3rem;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .auth-container {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-left {
+    display: none;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

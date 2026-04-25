@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — NutriKids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+</head>
+<body>
+
+<button class="admin-menu-toggle" onclick="toggleAdminSidebar()">☰</button>
+
+<!-- Admin Sidebar -->
+<aside class="admin-sidebar" id="admin-sidebar">
+  <div class="admin-brand">
+    <div class="admin-brand-icon">🥦</div>
+    <div class="admin-brand-text">
+      NutriKids
+      <span>Admin Console</span>
+    </div>
+  </div>
+
+  <div class="admin-nav-section">
+    <div class="admin-nav-label">Overview</div>
+    <a class="admin-nav-link active" onclick="showAdminSection('overview', this)"><span class="nav-icon">📊</span> Dashboard</a>
+    <a class="admin-nav-link" onclick="showAdminSection('analytics', this)"><span class="nav-icon">📈</span> Analytics</a>
+    <a class="admin-nav-link" onclick="showAdminSection('activity', this)"><span class="nav-icon">⚡</span> Activity Feed <span class="nav-badge">12</span></a>
+  </div>
+
+  <div class="admin-nav-section">
+    <div class="admin-nav-label">Management</div>
+    <a class="admin-nav-link" onclick="showAdminSection('users', this)"><span class="nav-icon">👥</span> Users <span class="nav-badge">10,248</span></a>
+    <a class="admin-nav-link" onclick="showAdminSection('reports', this)"><span class="nav-icon">⚠️</span> Reports <span class="nav-badge red">3</span></a>
+    <a class="admin-nav-link" href="#"><span class="nav-icon">📧</span> Messages</a>
+  </div>
+
+  <div class="admin-nav-section">
+    <div class="admin-nav-label">Content</div>
+    <a class="admin-nav-link" href="#"><span class="nav-icon">📚</span> Nutrition Data</a>
+    <a class="admin-nav-link" href="#"><span class="nav-icon">🤖</span> AI Config</a>
+    <a class="admin-nav-link" href="#"><span class="nav-icon">🌐</span> Translations</a>
+  </div>
+
+  <div class="admin-nav-section">
+    <div class="admin-nav-label">System</div>
+    <a class="admin-nav-link" href="#"><span class="nav-icon">⚙️</span> Settings</a>
+    <a class="admin-nav-link" href="#"><span class="nav-icon">🔧</span> API Keys</a>
+    <a class="admin-nav-link" href="#"><span class="nav-icon">📋</span> Audit Logs</a>
+  </div>
+
+  <a class="admin-logout" href="login.html"><span>🚪</span> Sign Out</a>
+</aside>
+
+<!-- Admin Main -->
+<main class="admin-main">
+
+  <!-- ── Overview Section ── -->
+  <div class="admin-section active" id="admin-overview">
+    <div class="admin-header">
+      <div>
+        <h1>Admin Dashboard</h1>
+        <p style="font-size:.85rem;color:var(--text-muted)">Welcome back, Admin · Last updated just now</p>
+      </div>
+      <div class="admin-header-right">
+        <input type="text" class="admin-search" placeholder="Search users, data...">
+        <div class="admin-notif"><div class="notif-dot"></div>🔔</div>
+        <div class="admin-avatar">👨</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-stat-grid">
+      <div class="admin-stat-card">
+        <div class="asc-top"><div class="asc-icon green">👥</div><span class="asc-trend up">↑ 8.3%</span></div>
+        <div class="asc-val">10,248</div>
+        <div class="asc-label">Total Registered Users</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="asc-top"><div class="asc-icon blue">🤖</div><span class="asc-trend up">↑ 22%</span></div>
+        <div class="asc-val">52,340</div>
+        <div class="asc-label">Meals Analyzed (AI)</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="asc-top"><div class="asc-icon orange">💬</div><span class="asc-trend up">↑ 15%</span></div>
+        <div class="asc-val">186,420</div>
+        <div class="asc-label">NutriBot Messages</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="asc-top"><div class="asc-icon purple">📱</div><span class="asc-trend down">↓ 2.1%</span></div>
+        <div class="asc-val">3,847</div>
+        <div class="asc-label">Daily Active Users</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="admin-charts-grid">
+      <div class="admin-chart-card">
+        <div class="acc-header">
+          <h3>User Growth (Last 12 Months)</h3>
+          <span style="font-size:.8rem;color:var(--green-600);font-weight:700">+8.3% MoM</span>
+        </div>
+        <canvas id="userGrowthChart" height="200"></canvas>
+      </div>
+      <div class="admin-chart-card">
+        <div class="acc-header"><h3>Language Distribution</h3></div>
+        <canvas id="langChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- Secondary Stats -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;margin-bottom:1.75rem;">
+      <!-- Top Queries -->
+      <div class="activity-card">
+        <div class="acc-header" style="margin-bottom:1rem">
+          <h3>Top NutriBot Queries</h3>
+        </div>
+        <div class="query-item"><div class="query-rank">1</div><div class="query-text">Iron-rich foods for kids</div><div class="query-count">2,340</div></div>
+        <div class="query-item"><div class="query-rank">2</div><div class="query-text">Best foods for height growth</div><div class="query-count">1,892</div></div>
+        <div class="query-item"><div class="query-rank">3</div><div class="query-text">Healthy Indian breakfast ideas</div><div class="query-count">1,654</div></div>
+        <div class="query-item"><div class="query-rank">4</div><div class="query-text">Vitamin D deficiency signs</div><div class="query-count">1,421</div></div>
+        <div class="query-item"><div class="query-rank">5</div><div class="query-text">Calcium sources vegetarian</div><div class="query-count">1,198</div></div>
+      </div>
+
+      <!-- Meal Analysis Stats -->
+      <div class="activity-card">
+        <div class="acc-header" style="margin-bottom:1rem"><h3>AI Meal Analysis Today</h3></div>
+        <canvas id="mealTypeChart" height="180"></canvas>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:1rem;">
+          <div style="text-align:center;padding:.6rem;background:var(--bg);border-radius:var(--radius-md)">
+            <div style="font-size:1.2rem;font-weight:800;color:var(--green-600)">892</div>
+            <div style="font-size:.72rem;color:var(--text-muted)">Analyses Today</div>
+          </div>
+          <div style="text-align:center;padding:.6rem;background:var(--bg);border-radius:var(--radius-md)">
+            <div style="font-size:1.2rem;font-weight:800;color:var(--green-600)">4.8s</div>
+            <div style="font-size:.72rem;color:var(--text-muted)">Avg Response</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Activity -->
+      <div class="activity-card">
+        <div class="acc-header" style="margin-bottom:1rem"><h3>Live Activity</h3></div>
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-text"><strong>Priya K.</strong> completed a meal analysis</div>
+          <div class="activity-time">2m ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot blue"></div>
+          <div class="activity-text"><strong>Rajesh M.</strong> registered a new account</div>
+          <div class="activity-time">5m ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot orange"></div>
+          <div class="activity-text"><strong>NutriBot</strong> handled 48 queries in the last hour</div>
+          <div class="activity-time">1h ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-text"><strong>Anita S.</strong> logged growth data for 2 children</div>
+          <div class="activity-time">1h ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot red"></div>
+          <div class="activity-text">API rate limit warning: 82% of daily quota used</div>
+          <div class="activity-time">2h ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Users Section ── -->
+  <div class="admin-section" id="admin-users">
+    <div class="admin-header">
+      <div>
+        <h1>User Management</h1>
+        <p style="font-size:.85rem;color:var(--text-muted)">10,248 registered users</p>
+      </div>
+      <div class="admin-header-right">
+        <input type="text" class="admin-search" placeholder="Search by name, email...">
+      </div>
+    </div>
+
+    <div class="users-table-card">
+      <div class="table-header">
+        <h3>All Users</h3>
+        <div class="table-actions">
+          <button class="table-btn">Filter ▾</button>
+          <button class="table-btn">Export CSV</button>
+          <button class="table-btn primary">+ Add Admin</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Phone</th>
+              <th>Language</th>
+              <th>Children</th>
+              <th>Joined</th>
+              <th>Last Active</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="user-cell"><div class="user-initials">SS</div><div class="user-info"><h4>Sunita Sharma</h4><p>sunita.s@gmail.com</p></div></div></td>
+              <td>+91 98765 43210</td>
+              <td>🇮🇳 Hindi</td>
+              <td>2 children</td>
+              <td>Jan 15, 2025</td>
+              <td>2h ago</td>
+              <td><span class="status-badge active">Active</span></td>
+              <td><div class="table-action-btns"><button class="tbl-btn" title="View">👁️</button><button class="tbl-btn" title="Edit">✏️</button><button class="tbl-btn" title="Suspend" onclick="suspendUser(this)">🚫</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="user-cell"><div class="user-initials">RK</div><div class="user-info"><h4>Rajesh Kumar</h4><p>rajesh.k@yahoo.com</p></div></div></td>
+              <td>+91 87654 32109</td>
+              <td>🇮🇳 Tamil</td>
+              <td>1 child</td>
+              <td>Feb 3, 2025</td>
+              <td>1d ago</td>
+              <td><span class="status-badge active">Active</span></td>
+              <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn">✏️</button><button class="tbl-btn" onclick="suspendUser(this)">🚫</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="user-cell"><div class="user-initials">PM</div><div class="user-info"><h4>Priya Menon</h4><p>priya.m@hotmail.com</p></div></div></td>
+              <td>+91 76543 21098</td>
+              <td>🇮🇳 Malayalam</td>
+              <td>3 children</td>
+              <td>Mar 10, 2025</td>
+              <td>Just now</td>
+              <td><span class="status-badge active">Active</span></td>
+              <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn">✏️</button><button class="tbl-btn" onclick="suspendUser(this)">🚫</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="user-cell"><div class="user-initials">AR</div><div class="user-info"><h4>Arjun Reddy</h4><p>a.reddy@gmail.com</p></div></div></td>
+              <td>+91 65432 10987</td>
+              <td>🇮🇳 Telugu</td>
+              <td>1 child</td>
+              <td>Jan 28, 2025</td>
+              <td>3d ago</td>
+              <td><span class="status-badge inactive">Inactive</span></td>
+              <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn">✏️</button><button class="tbl-btn" onclick="suspendUser(this)">🚫</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="user-cell"><div class="user-initials">KP</div><div class="user-info"><h4>Kavitha Patel</h4><p>kavitha.p@gmail.com</p></div></div></td>
+              <td>+91 54321 09876</td>
+              <td>🇮🇳 Gujarati</td>
+              <td>2 children</td>
+              <td>Apr 1, 2025</td>
+              <td>5h ago</td>
+              <td><span class="status-badge flagged">Flagged</span></td>
+              <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn">✏️</button><button class="tbl-btn" onclick="suspendUser(this)">🚫</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="user-cell"><div class="user-initials">MB</div><div class="user-info"><h4>Meena Bhatt</h4><p>meena.b@gmail.com</p></div></div></td>
+              <td>+91 43210 98765</td>
+              <td>🇮🇳 Marathi</td>
+              <td>2 children</td>
+              <td>Feb 20, 2025</td>
+              <td>12h ago</td>
+              <td><span class="status-badge active">Active</span></td>
+              <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn">✏️</button><button class="tbl-btn" onclick="suspendUser(this)">🚫</button></div></td>
+            </tr>
+            <tr>
+              <td><div class="user-cell"><div class="user-initials">NB</div><div class="user-info"><h4>Nilufar Begum</h4><p>nilufar.b@gmail.com</p></div></div></td>
+              <td>+91 32109 87654</td>
+              <td>🇮🇳 Bengali</td>
+              <td>1 child</td>
+              <td>Mar 5, 2025</td>
+              <td>2d ago</td>
+              <td><span class="status-badge active">Active</span></td>
+              <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn">✏️</button><button class="tbl-btn" onclick="suspendUser(this)">🚫</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <div class="pagination-info">Showing 1–7 of 10,248 users</div>
+        <div class="pagination-btns">
+          <button class="pg-btn">‹</button>
+          <button class="pg-btn active">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">3</button>
+          <button class="pg-btn">...</button>
+          <button class="pg-btn">1025</button>
+          <button class="pg-btn">›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Analytics Section ── -->
+  <div class="admin-section" id="admin-analytics">
+    <div class="admin-header">
+      <div>
+        <h1>Analytics</h1>
+        <p style="font-size:.85rem;color:var(--text-muted)">Platform usage & engagement metrics</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1.75rem;">
+      <div class="admin-chart-card">
+        <div class="acc-header"><h3>Daily Active Users (30 Days)</h3></div>
+        <canvas id="dauChart" height="220"></canvas>
+      </div>
+      <div class="admin-chart-card">
+        <div class="acc-header"><h3>Feature Usage Distribution</h3></div>
+        <canvas id="featureChart" height="220"></canvas>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.75rem;">
+      <div class="admin-stat-card">
+        <div class="asc-top"><div class="asc-icon green">⏱️</div><span class="asc-trend up">↑ 5%</span></div>
+        <div class="asc-val">4:32</div>
+        <div class="asc-label">Avg Session Duration</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="asc-top"><div class="asc-icon blue">📊</div><span class="asc-trend up">↑ 11%</span></div>
+        <div class="asc-val">3.8</div>
+        <div class="asc-label">Pages per Session</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="asc-top"><div class="asc-icon orange">🔄</div><span class="asc-trend down">↓ 3%</span></div>
+        <div class="asc-val">32%</div>
+        <div class="asc-label">Bounce Rate</div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="asc-top"><div class="asc-icon purple">🌟</div><span class="asc-trend up">↑ 7%</span></div>
+        <div class="asc-val">78%</div>
+        <div class="asc-label">30-Day Retention</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Activity Section ── -->
+  <div class="admin-section" id="admin-activity">
+    <div class="admin-header">
+      <div>
+        <h1>Activity Feed</h1>
+        <p style="font-size:.85rem;color:var(--text-muted)">Real-time platform activity</p>
+      </div>
+    </div>
+
+    <div class="admin-chart-card" style="max-width:800px">
+      <div class="acc-header"><h3>Recent Platform Activity</h3></div>
+      <div class="activity-item"><div class="activity-dot green"></div><div class="activity-text"><strong>Priya K. (Mumbai)</strong> analyzed "Idli Sambar with coconut chutney" — scored 82/100</div><div class="activity-time">Just now</div></div>
+      <div class="activity-item"><div class="activity-dot blue"></div><div class="activity-text"><strong>New user registration:</strong> Sita Devi from Patna joined via Phone OTP</div><div class="activity-time">2m ago</div></div>
+      <div class="activity-item"><div class="activity-dot orange"></div><div class="activity-text"><strong>NutriBot:</strong> Handled 12 simultaneous conversations; avg response 3.2s</div><div class="activity-time">5m ago</div></div>
+      <div class="activity-item"><div class="activity-dot green"></div><div class="activity-text"><strong>Rajesh M. (Chennai)</strong> logged growth data — child reached 50th height percentile</div><div class="activity-time">8m ago</div></div>
+      <div class="activity-item"><div class="activity-dot blue"></div><div class="activity-text"><strong>Language switch:</strong> 45 users switched to Telugu in last hour</div><div class="activity-time">15m ago</div></div>
+      <div class="activity-item"><div class="activity-dot red"></div><div class="activity-text"><strong>⚠️ Alert:</strong> Gemini API usage at 82% of daily quota (10,000 calls/day)</div><div class="activity-time">32m ago</div></div>
+      <div class="activity-item"><div class="activity-dot green"></div><div class="activity-text"><strong>Kavitha P. (Ahmedabad)</strong> completed weekly nutrition report for 2 children</div><div class="activity-time">45m ago</div></div>
+      <div class="activity-item"><div class="activity-dot blue"></div><div class="activity-text"><strong>500 milestone:</strong> User #10,000 registered — Meera Nair from Kochi 🎉</div><div class="activity-time">2h ago</div></div>
+    </div>
+  </div>
+
+  <!-- ── Reports Section ── -->
+  <div class="admin-section" id="admin-reports">
+    <div class="admin-header">
+      <div>
+        <h1>Flagged Reports</h1>
+        <p style="font-size:.85rem;color:var(--text-muted)">3 items need review</p>
+      </div>
+    </div>
+
+    <div class="users-table-card">
+      <div class="table-header">
+        <h3>Pending Reports</h3>
+        <div class="table-actions">
+          <button class="table-btn">Mark All Resolved</button>
+        </div>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Report ID</th>
+            <th>Type</th>
+            <th>User</th>
+            <th>Details</th>
+            <th>Date</th>
+            <th>Priority</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#RPT-001</td>
+            <td>Inappropriate query</td>
+            <td>Kavitha P.</td>
+            <td>Repeated off-topic chatbot queries</td>
+            <td>Apr 3, 2025</td>
+            <td><span class="status-badge flagged">High</span></td>
+            <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn" onclick="resolveReport(this)">✅</button></div></td>
+          </tr>
+          <tr>
+            <td>#RPT-002</td>
+            <td>Data mismatch</td>
+            <td>System</td>
+            <td>Child age calculated incorrectly for leap year DOB</td>
+            <td>Apr 2, 2025</td>
+            <td><span class="status-badge" style="background:rgba(249,115,22,.1);color:#c2410c">Medium</span></td>
+            <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn" onclick="resolveReport(this)">✅</button></div></td>
+          </tr>
+          <tr>
+            <td>#RPT-003</td>
+            <td>API Error</td>
+            <td>System</td>
+            <td>Gemini API returned error 429 (rate limit) for 3 users</td>
+            <td>Apr 4, 2025</td>
+            <td><span class="status-badge" style="background:rgba(234,179,8,.1);color:#a16207">Low</span></td>
+            <td><div class="table-action-btns"><button class="tbl-btn">👁️</button><button class="tbl-btn" onclick="resolveReport(this)">✅</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<script src="../js/app.js"></script>
+<script>
+  // ── Navigation ──
+  function showAdminSection(id, el) {
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.admin-nav-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('admin-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+    if (id === 'analytics') initAnalyticsCharts();
+  }
+
+  function toggleAdminSidebar() {
+    document.getElementById('admin-sidebar').classList.toggle('open');
+  }
+  document.addEventListener('click', e => {
+    const sidebar = document.getElementById('admin-sidebar');
+    const toggle = document.querySelector('.admin-menu-toggle');
+    if (sidebar && toggle && !sidebar.contains(e.target) && !toggle.contains(e.target) && window.innerWidth <= 768) {
+      sidebar.classList.remove('open');
+    }
+  });
+
+  // ── Actions ──
+  function suspendUser(btn) {
+    const row = btn.closest('tr');
+    const name = row.querySelector('.user-info h4').textContent;
+    const statusCell = row.querySelector('.status-badge');
+    if (confirm(`Suspend ${name}'s account?`)) {
+      statusCell.textContent = 'Suspended';
+      statusCell.className = 'status-badge flagged';
+      showToast(`${name}'s account suspended`, 'warning');
+    }
+  }
+
+  function resolveReport(btn) {
+    const row = btn.closest('tr');
+    row.style.opacity = '0.4';
+    showToast('Report marked as resolved', 'success');
+    setTimeout(() => row.remove(), 600);
+  }
+
+  // ── Charts ──
+  let analyticsChartsInit = false;
+
+  function initOverviewCharts() {
+    // User Growth Line Chart
+    const ctx1 = document.getElementById('userGrowthChart')?.getContext('2d');
+    if (ctx1) {
+      new Chart(ctx1, {
+        type: 'line',
+        data: {
+          labels: ['May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr'],
+          datasets: [{
+            label: 'Users',
+            data: [3200, 4100, 5000, 5800, 6400, 7100, 7800, 8200, 8700, 9200, 9750, 10248],
+            borderColor: '#22c55e',
+            backgroundColor: 'rgba(34,197,94,.1)',
+            fill: true, tension: 0.4, pointRadius: 4, pointBackgroundColor: '#22c55e'
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: 'rgba(0,0,0,.06)' }, ticks: { font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // Language Doughnut
+    const ctx2 = document.getElementById('langChart')?.getContext('2d');
+    if (ctx2) {
+      new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['Hindi','Tamil','Telugu','English','Kannada','Other'],
+          datasets: [{
+            data: [32, 18, 14, 12, 10, 14],
+            backgroundColor: ['#22c55e','#3b82f6','#f97316','#8b5cf6','#06b6d4','#94a3b8'],
+            borderWidth: 0, hoverOffset: 6
+          }]
+        },
+        options: {
+          cutout: '60%', responsive: true,
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } } }
+        }
+      });
+    }
+
+    // Meal Type Donut
+    const ctx3 = document.getElementById('mealTypeChart')?.getContext('2d');
+    if (ctx3) {
+      new Chart(ctx3, {
+        type: 'doughnut',
+        data: {
+          labels: ['Lunch','Breakfast','Dinner','Snack'],
+          datasets: [{
+            data: [38, 28, 22, 12],
+            backgroundColor: ['#22c55e','#f97316','#3b82f6','#a855f7'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          cutout: '65%', responsive: true,
+          plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, padding: 8 } } }
+        }
+      });
+    }
+  }
+
+  function initAnalyticsCharts() {
+    if (analyticsChartsInit) return;
+    analyticsChartsInit = true;
+
+    const dau = document.getElementById('dauChart')?.getContext('2d');
+    if (dau) {
+      new Chart(dau, {
+        type: 'bar',
+        data: {
+          labels: Array.from({length: 30}, (_, i) => `Mar ${i+3}`).slice(0, 25).concat(['Mar 28','Mar 29','Mar 30','Mar 31','Apr 1']),
+          datasets: [{
+            label: 'DAU',
+            data: [3100,3250,3400,3200,3150,3600,3900,3700,3500,3400,3800,4000,3900,3750,3600,3800,4100,3900,3700,3600,3500,3700,3900,4000,3850,3950,4100,3900,3800,3847],
+            backgroundColor: 'rgba(34,197,94,.7)', borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { y: { grid: { color: 'rgba(0,0,0,.06)' } }, x: { grid: { display: false }, ticks: { maxTicksLimit: 8, font: { size: 10 } } } }
+        }
+      });
+    }
+
+    const feat = document.getElementById('featureChart')?.getContext('2d');
+    if (feat) {
+      new Chart(feat, {
+        type: 'bar',
+        data: {
+          labels: ['Tracker','NutriBot','Dashboard','Education','Contact'],
+          datasets: [{
+            label: 'Usage %',
+            data: [42, 28, 18, 8, 4],
+            backgroundColor: ['#22c55e','#3b82f6','#f97316','#8b5cf6','#06b6d4'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { x: { grid: { color: 'rgba(0,0,0,.06)' }, max: 50 }, y: { grid: { display: false } } }
+        }
+      });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', initOverviewCharts);
+</script>
+</body>
+</html>

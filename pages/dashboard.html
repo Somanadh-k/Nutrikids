@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — NutriKids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+ <style>
+/* ===== SAFE DARK FUTURISTIC UPGRADE ===== */
+
+:root {
+  --bg: #020617;
+  --surface: rgba(15, 23, 42, 0.7);
+  --border: rgba(255,255,255,0.08);
+
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-400: #4ade80;
+
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+
+  --transition: 0.25s ease;
+}
+
+/* ===== GLOBAL ===== */
+body {
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: var(--text-primary);
+}
+
+/* subtle animated background */
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(34,197,94,0.08), transparent),
+    radial-gradient(circle at 80% 70%, rgba(168,85,247,0.08), transparent);
+  z-index: -1;
+}
+
+/* ===== DASHBOARD ===== */
+.dash-main {
+  background: transparent;
+}
+
+/* ===== GLASS EFFECT ===== */
+.stat-card,
+.chart-card,
+.meal-log-card,
+.alert-card,
+.weekly-card,
+.modal-box {
+  background: var(--surface);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+  box-shadow: 0 0 25px rgba(34,197,94,0.08);
+  transition: var(--transition);
+}
+
+.stat-card:hover,
+.chart-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(34,197,94,0.15);
+}
+
+/* ===== SIDEBAR ===== */
+.dash-sidebar {
+  background: rgba(2,6,23,0.7);
+  backdrop-filter: blur(20px);
+}
+
+/* ===== CHILD CARD ===== */
+.child-card {
+  background: rgba(255,255,255,0.02);
+}
+
+.child-card:hover,
+.child-card.active {
+  border-color: var(--green-500);
+  box-shadow: 0 0 15px rgba(34,197,94,0.2);
+}
+
+/* ===== BUTTON ===== */
+.btn-primary,
+.add-meal-btn {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  box-shadow: 0 0 15px rgba(34,197,94,0.4);
+}
+
+.btn-primary:hover,
+.add-meal-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 25px rgba(34,197,94,0.7);
+}
+
+/* ===== SIDEBAR LINKS ===== */
+.sidebar-link:hover {
+  background: rgba(34,197,94,0.08);
+  color: var(--green-400);
+}
+
+/* ===== CHART FIX (IMPORTANT) ===== */
+canvas {
+  filter: brightness(0.9) contrast(1.1);
+}
+
+/* ===== PROGRESS BARS ===== */
+.prog-bar {
+  background: rgba(255,255,255,0.05);
+}
+
+.prog-fill {
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* ===== ALERTS ===== */
+.alert-item {
+  backdrop-filter: blur(10px);
+}
+
+/* ===== MEAL ITEMS ===== */
+.meal-item {
+  background: rgba(255,255,255,0.03);
+}
+
+/* ===== MODAL ===== */
+.modal-box {
+  border-radius: var(--radius-2xl);
+}
+
+/* ===== SMALL UX ===== */
+button:active {
+  transform: scale(0.95);
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-container">
+    <a href="../index.html" class="navbar-brand">
+      <div class="brand-icon">🥦</div>
+      <span class="brand-text">NutriKids</span>
+    </a>
+    <div class="navbar-links">
+      <a href="../index.html" class="navbar-link">Home</a>
+      <a href="tracker.html" class="navbar-link">Tracker</a>
+      <a href="dashboard.html" class="navbar-link active">Dashboard</a>
+      <a href="education.html" class="navbar-link">Learn</a>
+      <a href="contact.html" class="navbar-link">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn" id="lang-btn">
+          <span class="lang-icon">🌐</span>
+          <span id="current-lang">English</span>
+          <span class="lang-arrow">▾</span>
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown"></div>
+      </div>
+      <a href="login.html" class="btn-nav-outline">Login</a>
+      <a href="register.html" class="btn-nav-primary">Sign Up</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="mobile-link">Home</a>
+  <a href="tracker.html" class="mobile-link">Tracker</a>
+  <a href="dashboard.html" class="mobile-link">Dashboard</a>
+  <a href="education.html" class="mobile-link">Learn</a>
+  <a href="contact.html" class="mobile-link">Contact</a>
+  <a href="login.html" class="mobile-link">Login</a>
+  <a href="register.html" class="mobile-link">Sign Up Free</a>
+  <div class="mobile-lang-section">
+    <p class="mobile-lang-title">Choose Language</p>
+    <div class="mobile-lang-grid" id="mobile-lang-grid"></div>
+  </div>
+</div>
+
+<!-- Dashboard Layout -->
+<div class="dash-layout">
+
+  <!-- Sidebar -->
+  <aside class="dash-sidebar">
+    <div class="sidebar-children">
+      <p class="sidebar-nav-label" style="margin-top:0">My Children</p>
+
+      <div class="child-card active" onclick="selectChild(this, 'Arjun')">
+        <div class="child-avatar">👦</div>
+        <div class="child-info">
+          <h4>Arjun Sharma</h4>
+          <p>Age 8 · Boy</p>
+        </div>
+      </div>
+      <div class="child-card" onclick="selectChild(this, 'Priya')">
+        <div class="child-avatar">👧</div>
+        <div class="child-info">
+          <h4>Priya Sharma</h4>
+          <p>Age 5 · Girl</p>
+        </div>
+      </div>
+      <button class="add-child-btn" onclick="openModal('child-modal')">+ Add Child</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="sidebar-nav-label">Overview</p>
+      <a class="sidebar-link active" onclick="showSection('overview', this)"><span>📊</span> Dashboard</a>
+      <a class="sidebar-link" onclick="showSection('meals', this)"><span>🍽️</span> Meal Log</a>
+      <a class="sidebar-link" onclick="showSection('growth', this)"><span>📈</span> Growth Tracker</a>
+      <a class="sidebar-link" onclick="showSection('reports', this)"><span>📋</span> Weekly Reports</a>
+
+      <p class="sidebar-nav-label">Tools</p>
+      <a class="sidebar-link" href="tracker.html"><span>🤖</span> AI Analyzer</a>
+      <a class="sidebar-link" href="education.html"><span>📚</span> Nutrition Guide</a>
+
+      <p class="sidebar-nav-label">Account</p>
+      <a class="sidebar-link" href="login.html"><span>🔐</span> Login / Register</a>
+      <a class="sidebar-link" href="contact.html"><span>💬</span> Support</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="dash-main">
+
+    <!-- ── Overview Section ── -->
+    <div class="dash-section active" id="section-overview">
+      <div class="dash-header">
+        <div>
+          <h1>Good Morning, Arjun! 👋</h1>
+          <p>Here's your nutrition summary for today</p>
+        </div>
+        <div class="date-nav">
+          <button onclick="changeDate(-1)">‹</button>
+          <span id="current-date">Today</span>
+          <button onclick="changeDate(1)">›</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-card-icon green">🔥</div>
+            <span class="stat-badge up">↑ 12%</span>
+          </div>
+          <div class="stat-val">1,240</div>
+          <div class="stat-label">Calories Today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-card-icon orange">💪</div>
+            <span class="stat-badge up">↑ 8%</span>
+          </div>
+          <div class="stat-val">38g</div>
+          <div class="stat-label">Protein Intake</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-card-icon blue">💧</div>
+            <span class="stat-badge down">↓ 5%</span>
+          </div>
+          <div class="stat-val">5 / 8</div>
+          <div class="stat-label">Water Glasses</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <div class="stat-card-icon purple">⭐</div>
+            <span class="stat-badge up">↑ 4%</span>
+          </div>
+          <div class="stat-val">82%</div>
+          <div class="stat-label">Nutrition Score</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-grid">
+        <!-- Weekly Calories Chart -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Weekly Nutrition</h3>
+            <div class="chart-tabs">
+              <button class="chart-tab active" onclick="switchChartTab(this, 'calories')">Calories</button>
+              <button class="chart-tab" onclick="switchChartTab(this, 'protein')">Protein</button>
+              <button class="chart-tab" onclick="switchChartTab(this, 'carbs')">Carbs</button>
+            </div>
+          </div>
+          <canvas id="weeklyChart" height="220"></canvas>
+        </div>
+
+        <!-- Macro Donut -->
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Today's Macros</h3>
+          </div>
+          <div class="macro-ring-wrap">
+            <canvas id="macroChart"></canvas>
+            <div class="macro-legend">
+              <div class="macro-leg-item"><div class="macro-leg-dot" style="background:#22c55e"></div> Carbs 52%</div>
+              <div class="macro-leg-item"><div class="macro-leg-dot" style="background:#f97316"></div> Protein 28%</div>
+              <div class="macro-leg-item"><div class="macro-leg-dot" style="background:#3b82f6"></div> Fat 15%</div>
+              <div class="macro-leg-item"><div class="macro-leg-dot" style="background:#a855f7"></div> Fiber 5%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Nutrient Progress -->
+      <div class="chart-card" style="margin-bottom:1.25rem">
+        <div class="chart-card-header">
+          <h3>Daily Nutrient Goals</h3>
+          <span style="font-size:.8rem;color:var(--text-muted)">Goal: 100%</span>
+        </div>
+        <div class="nutrient-progress-grid">
+          <div class="nutrient-prog-item">
+            <div class="nutrient-prog-top"><span>Calcium</span><span>680 / 1000 mg</span></div>
+            <div class="prog-bar"><div class="prog-fill green" style="width:68%"></div></div>
+          </div>
+          <div class="nutrient-prog-item">
+            <div class="nutrient-prog-top"><span>Iron</span><span>8 / 10 mg</span></div>
+            <div class="prog-bar"><div class="prog-fill orange" style="width:80%"></div></div>
+          </div>
+          <div class="nutrient-prog-item">
+            <div class="nutrient-prog-top"><span>Vitamin C</span><span>55 / 45 mg</span></div>
+            <div class="prog-bar"><div class="prog-fill blue" style="width:100%"></div></div>
+          </div>
+          <div class="nutrient-prog-item">
+            <div class="nutrient-prog-top"><span>Vitamin D</span><span>200 / 600 IU</span></div>
+            <div class="prog-bar"><div class="prog-fill purple" style="width:33%"></div></div>
+          </div>
+          <div class="nutrient-prog-item">
+            <div class="nutrient-prog-top"><span>Zinc</span><span>7 / 8 mg</span></div>
+            <div class="prog-bar"><div class="prog-fill yellow" style="width:87%"></div></div>
+          </div>
+          <div class="nutrient-prog-item">
+            <div class="nutrient-prog-top"><span>Vitamin B12</span><span>1.2 / 1.2 µg</span></div>
+            <div class="prog-bar"><div class="prog-fill green" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <div class="alert-card">
+        <div class="chart-card-header" style="margin-bottom:1rem">
+          <h3>Health Alerts & Insights</h3>
+        </div>
+        <div class="alert-item warning">
+          <div class="alert-icon">⚠️</div>
+          <div class="alert-text">
+            <h4>Low Vitamin D Intake</h4>
+            <p>Arjun is getting only 33% of daily Vitamin D. Add fortified milk, eggs, or sunlight exposure of 15-20 min daily.</p>
+          </div>
+        </div>
+        <div class="alert-item info">
+          <div class="alert-icon">💧</div>
+          <div class="alert-text">
+            <h4>Drink More Water</h4>
+            <p>3 more glasses needed today. Adequate hydration improves concentration and energy levels.</p>
+          </div>
+        </div>
+        <div class="alert-item success">
+          <div class="alert-icon">✅</div>
+          <div class="alert-text">
+            <h4>Great Protein Intake!</h4>
+            <p>Arjun has met 95% of today's protein goal. Protein supports healthy muscle growth and brain development.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Meals Section ── -->
+    <div class="dash-section" id="section-meals">
+      <div class="dash-header">
+        <div>
+          <h1>Meal Log 🍽️</h1>
+          <p>Track what Arjun ate today</p>
+        </div>
+        <button class="add-meal-btn" onclick="openModal('meal-modal')">+ Add Meal</button>
+      </div>
+
+      <div class="meal-log-card">
+        <div class="meal-type-tabs">
+          <button class="meal-type-tab active" onclick="filterMeals(this, 'all')">All</button>
+          <button class="meal-type-tab" onclick="filterMeals(this, 'breakfast')">🌅 Breakfast</button>
+          <button class="meal-type-tab" onclick="filterMeals(this, 'lunch')">☀️ Lunch</button>
+          <button class="meal-type-tab" onclick="filterMeals(this, 'dinner')">🌙 Dinner</button>
+          <button class="meal-type-tab" onclick="filterMeals(this, 'snack')">🍎 Snacks</button>
+        </div>
+
+        <div id="meal-list">
+          <div class="meal-item" data-type="breakfast">
+            <div class="meal-item-icon">🥛</div>
+            <div class="meal-item-info">
+              <h4>Oats with Milk & Banana</h4>
+              <p>Breakfast · 8:30 AM · 1 bowl</p>
+            </div>
+            <div class="meal-item-cal">320 kcal</div>
+            <button class="meal-item-del" onclick="deleteMeal(this)" title="Delete">🗑️</button>
+          </div>
+          <div class="meal-item" data-type="breakfast">
+            <div class="meal-item-icon">🍳</div>
+            <div class="meal-item-info">
+              <h4>2 Boiled Eggs</h4>
+              <p>Breakfast · 8:35 AM</p>
+            </div>
+            <div class="meal-item-cal">140 kcal</div>
+            <button class="meal-item-del" onclick="deleteMeal(this)" title="Delete">🗑️</button>
+          </div>
+          <div class="meal-item" data-type="snack">
+            <div class="meal-item-icon">🍎</div>
+            <div class="meal-item-info">
+              <h4>Apple + Peanut Butter</h4>
+              <p>Snack · 11:00 AM</p>
+            </div>
+            <div class="meal-item-cal">180 kcal</div>
+            <button class="meal-item-del" onclick="deleteMeal(this)" title="Delete">🗑️</button>
+          </div>
+          <div class="meal-item" data-type="lunch">
+            <div class="meal-item-icon">🍛</div>
+            <div class="meal-item-info">
+              <h4>Dal Rice with Mixed Vegetables</h4>
+              <p>Lunch · 1:00 PM · 1 plate</p>
+            </div>
+            <div class="meal-item-cal">420 kcal</div>
+            <button class="meal-item-del" onclick="deleteMeal(this)" title="Delete">🗑️</button>
+          </div>
+          <div class="meal-item" data-type="snack">
+            <div class="meal-item-icon">🥛</div>
+            <div class="meal-item-info">
+              <h4>Turmeric Milk</h4>
+              <p>Snack · 4:30 PM · 1 glass</p>
+            </div>
+            <div class="meal-item-cal">120 kcal</div>
+            <button class="meal-item-del" onclick="deleteMeal(this)" title="Delete">🗑️</button>
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem; padding-top:1rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:.9rem; color:var(--text-muted)">Total Logged</span>
+          <span style="font-size:1.1rem; font-weight:800; color:var(--green-600)">1,180 / 1,600 kcal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Growth Section ── -->
+    <div class="dash-section" id="section-growth">
+      <div class="dash-header">
+        <div>
+          <h1>Growth Tracker 📈</h1>
+          <p>Monitor Arjun's height, weight & BMI</p>
+        </div>
+        <button class="add-meal-btn" onclick="openModal('growth-modal')">+ Log Measurement</button>
+      </div>
+
+      <div class="growth-grid" style="grid-template-columns: repeat(4,1fr); gap:1rem; margin-bottom:1.5rem;">
+        <div class="growth-stat">
+          <div class="val">24 kg</div>
+          <div class="lbl">Current Weight</div>
+          <div class="change">↑ 1.2 kg/3mo</div>
+        </div>
+        <div class="growth-stat">
+          <div class="val">128 cm</div>
+          <div class="lbl">Current Height</div>
+          <div class="change">↑ 3.5 cm/3mo</div>
+        </div>
+        <div class="growth-stat">
+          <div class="val">14.6</div>
+          <div class="lbl">BMI</div>
+          <div class="change" style="color:#3b82f6">Normal Range</div>
+        </div>
+        <div class="growth-stat">
+          <div class="val">75th</div>
+          <div class="lbl">Percentile</div>
+          <div class="change">Height for Age</div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <h3>Growth Over Time</h3>
+          <div class="chart-tabs">
+            <button class="chart-tab active" onclick="switchGrowthTab(this, 'weight')">Weight</button>
+            <button class="chart-tab" onclick="switchGrowthTab(this, 'height')">Height</button>
+            <button class="chart-tab" onclick="switchGrowthTab(this, 'bmi')">BMI</button>
+          </div>
+        </div>
+        <canvas id="growthChart" height="250"></canvas>
+      </div>
+    </div>
+
+    <!-- ── Reports Section ── -->
+    <div class="dash-section" id="section-reports">
+      <div class="dash-header">
+        <div>
+          <h1>Weekly Reports 📋</h1>
+          <p>Nutrition summary for the past 7 days</p>
+        </div>
+      </div>
+
+      <div class="charts-grid" style="grid-template-columns:1fr; gap:1.25rem;">
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>7-Day Calorie Intake</h3>
+          </div>
+          <canvas id="reportChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header">
+            <h3>Nutrient Averages This Week</h3>
+          </div>
+          <div class="nutrient-progress-grid">
+            <div class="nutrient-prog-item">
+              <div class="nutrient-prog-top"><span>Avg Calories</span><span>1,380 / 1,600 kcal</span></div>
+              <div class="prog-bar"><div class="prog-fill green" style="width:86%"></div></div>
+            </div>
+            <div class="nutrient-prog-item">
+              <div class="nutrient-prog-top"><span>Avg Protein</span><span>35 / 40 g</span></div>
+              <div class="prog-bar"><div class="prog-fill orange" style="width:87%"></div></div>
+            </div>
+            <div class="nutrient-prog-item">
+              <div class="nutrient-prog-top"><span>Avg Calcium</span><span>820 / 1000 mg</span></div>
+              <div class="prog-bar"><div class="prog-fill blue" style="width:82%"></div></div>
+            </div>
+            <div class="nutrient-prog-item">
+              <div class="nutrient-prog-top"><span>Avg Iron</span><span>9 / 10 mg</span></div>
+              <div class="prog-bar"><div class="prog-fill yellow" style="width:90%"></div></div>
+            </div>
+            <div class="nutrient-prog-item">
+              <div class="nutrient-prog-top"><span>Avg Vitamin D</span><span>250 / 600 IU</span></div>
+              <div class="prog-bar"><div class="prog-fill red" style="width:42%"></div></div>
+            </div>
+            <div class="nutrient-prog-item">
+              <div class="nutrient-prog-top"><span>Avg Vitamin C</span><span>62 / 45 mg</span></div>
+              <div class="prog-bar"><div class="prog-fill green" style="width:100%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Add Child Modal -->
+<div class="modal-overlay" id="child-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Add Child Profile</h3>
+      <button class="modal-close" onclick="closeModal('child-modal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Child's Name</label>
+      <input type="text" placeholder="e.g. Riya Sharma">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Date of Birth</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <select>
+          <option>Boy</option>
+          <option>Girl</option>
+          <option>Prefer not to say</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Weight (kg)</label>
+        <input type="number" placeholder="e.g. 25">
+      </div>
+      <div class="form-group">
+        <label>Height (cm)</label>
+        <input type="number" placeholder="e.g. 130">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Food Allergies (optional)</label>
+      <input type="text" placeholder="e.g. Peanuts, Dairy">
+    </div>
+    <button class="btn-primary" onclick="addChild()">Add Child Profile</button>
+  </div>
+</div>
+
+<!-- Add Meal Modal -->
+<div class="modal-overlay" id="meal-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Log a Meal</h3>
+      <button class="modal-close" onclick="closeModal('meal-modal')">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Meal Type</label>
+      <select id="modal-meal-type">
+        <option value="breakfast">🌅 Breakfast</option>
+        <option value="lunch">☀️ Lunch</option>
+        <option value="dinner">🌙 Dinner</option>
+        <option value="snack">🍎 Snack</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Food Items</label>
+      <textarea id="modal-meal-food" rows="3" placeholder="e.g. 1 cup rice, 1 bowl dal, 1 chapati with ghee"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Calories (approx)</label>
+        <input type="number" id="modal-meal-cal" placeholder="e.g. 350">
+      </div>
+      <div class="form-group">
+        <label>Time</label>
+        <input type="time" id="modal-meal-time">
+      </div>
+    </div>
+    <button class="btn-primary" onclick="logMeal()">Save Meal</button>
+  </div>
+</div>
+
+<!-- Log Growth Modal -->
+<div class="modal-overlay" id="growth-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Log Measurement</h3>
+      <button class="modal-close" onclick="closeModal('growth-modal')">✕</button>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Weight (kg)</label>
+        <input type="number" step="0.1" placeholder="e.g. 24.5">
+      </div>
+      <div class="form-group">
+        <label>Height (cm)</label>
+        <input type="number" step="0.1" placeholder="e.g. 128.5">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date">
+    </div>
+    <div class="form-group">
+      <label>Notes (optional)</label>
+      <input type="text" placeholder="e.g. After illness, regular checkup">
+    </div>
+    <button class="btn-primary" onclick="closeModal('growth-modal'); showToast('Measurement logged!','success')">Save Measurement</button>
+  </div>
+</div>
+
+<!-- Chatbot -->
+<button class="chatbot-toggle" id="chatbot-toggle">🤖<span class="notif"></span></button>
+<div class="chatbot-window" id="chatbot-window">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-avatar">🌿</div>
+      <div>
+        <div class="chatbot-name">NutriBot</div>
+        <div class="chatbot-status">● Online</div>
+      </div>
+    </div>
+    <div class="chatbot-header-actions">
+      <button class="chatbot-action-btn" id="chatbot-clear" title="Clear chat">🗑️</button>
+      <button class="chatbot-action-btn" id="chatbot-close" title="Close">✕</button>
+    </div>
+  </div>
+  <div class="chatbot-messages" id="chatbot-messages">
+    <div class="chat-msg">
+      <div class="chat-msg-avatar">🌿</div>
+      <div class="chat-bubble bot">Hi! I'm NutriBot 🌿 Ask me anything about your child's nutrition, meal ideas, or healthy eating habits!</div>
+    </div>
+  </div>
+  <div class="chatbot-input-area">
+    <textarea class="chatbot-input" id="chatbot-input" placeholder="Ask NutriBot..." rows="1"></textarea>
+    <button class="chatbot-send" id="chatbot-send" disabled>➤</button>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+  // ── Date Navigation ──
+  let dateOffset = 0;
+  function changeDate(dir) {
+    dateOffset += dir;
+    const d = new Date();
+    d.setDate(d.getDate() + dateOffset);
+    const el = document.getElementById('current-date');
+    if (dateOffset === 0) el.textContent = 'Today';
+    else if (dateOffset === -1) el.textContent = 'Yesterday';
+    else el.textContent = d.toLocaleDateString('en-IN', { weekday:'short', month:'short', day:'numeric' });
+  }
+
+  // Set today's date
+  document.getElementById('current-date').textContent = 'Today, ' + new Date().toLocaleDateString('en-IN', { month:'short', day:'numeric' });
+
+  // ── Section Navigation ──
+  function showSection(id, el) {
+    document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+    document.getElementById('section-' + id).classList.add('active');
+    if (el) el.classList.add('active');
+    if (id === 'growth') initGrowthChart();
+    if (id === 'reports') initReportChart();
+  }
+
+  // ── Child Selector ──
+  function selectChild(el, name) {
+    document.querySelectorAll('.child-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelector('#section-overview .dash-header h1').textContent = `Good Morning, ${name}! 👋`;
+    showToast(`Switched to ${name}'s profile`, 'info');
+  }
+
+  // ── Modals ──
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
+  });
+
+  function addChild() {
+    closeModal('child-modal');
+    showToast('Child profile added!', 'success');
+  }
+
+  // ── Meal Log ──
+  const mealIcons = { breakfast:'🌅', lunch:'☀️', dinner:'🌙', snack:'🍎' };
+  function filterMeals(el, type) {
+    document.querySelectorAll('.meal-type-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.meal-item').forEach(item => {
+      item.style.display = (type === 'all' || item.dataset.type === type) ? 'flex' : 'none';
+    });
+  }
+  function deleteMeal(btn) {
+    btn.closest('.meal-item').remove();
+    showToast('Meal removed', 'info');
+  }
+  function logMeal() {
+    const type = document.getElementById('modal-meal-type').value;
+    const food = document.getElementById('modal-meal-food').value.trim();
+    const cal = document.getElementById('modal-meal-cal').value || '—';
+    if (!food) { showToast('Please enter food items', 'warning'); return; }
+    const list = document.getElementById('meal-list');
+    const item = document.createElement('div');
+    item.className = 'meal-item';
+    item.dataset.type = type;
+    item.innerHTML = `
+      <div class="meal-item-icon">${mealIcons[type]||'🍽️'}</div>
+      <div class="meal-item-info">
+        <h4>${food}</h4>
+        <p>${type.charAt(0).toUpperCase()+type.slice(1)} · Just now</p>
+      </div>
+      <div class="meal-item-cal">${cal} kcal</div>
+      <button class="meal-item-del" onclick="deleteMeal(this)" title="Delete">🗑️</button>`;
+    list.appendChild(item);
+    closeModal('meal-modal');
+    document.getElementById('modal-meal-food').value = '';
+    document.getElementById('modal-meal-cal').value = '';
+    showToast('Meal logged successfully!', 'success');
+  }
+
+  // ── Charts ──
+  let weeklyChart, macroChart, growthChart, reportChart;
+  const weeklyData = {
+    calories: [1400, 1350, 1600, 1450, 1380, 1520, 1240],
+    protein:  [32, 36, 40, 35, 38, 42, 38],
+    carbs:    [180, 165, 195, 175, 168, 185, 160],
+  };
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+  function initCharts() {
+    // Weekly Bar Chart
+    const ctx1 = document.getElementById('weeklyChart')?.getContext('2d');
+    if (ctx1) {
+      weeklyChart = new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: days,
+          datasets: [{
+            label: 'Calories',
+            data: weeklyData.calories,
+            backgroundColor: 'rgba(34,197,94,.7)',
+            borderRadius: 8,
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { grid: { color: 'rgba(0,0,0,.06)' }, ticks: { font: { size: 11 } } },
+            x: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          }
+        }
+      });
+    }
+
+    // Macro Donut
+    const ctx2 = document.getElementById('macroChart')?.getContext('2d');
+    if (ctx2) {
+      macroChart = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: ['Carbs','Protein','Fat','Fiber'],
+          datasets: [{
+            data: [52, 28, 15, 5],
+            backgroundColor: ['#22c55e','#f97316','#3b82f6','#a855f7'],
+            borderWidth: 0,
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          cutout: '65%',
+          plugins: { legend: { display: false } },
+          responsive: true,
+        }
+      });
+    }
+  }
+
+  function switchChartTab(el, key) {
+    document.querySelectorAll('#section-overview .chart-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    if (weeklyChart) {
+      weeklyChart.data.datasets[0].data = weeklyData[key];
+      weeklyChart.data.datasets[0].label = key.charAt(0).toUpperCase() + key.slice(1);
+      weeklyChart.update();
+    }
+  }
+
+  function initGrowthChart() {
+    if (growthChart) return;
+    const ctx = document.getElementById('growthChart')?.getContext('2d');
+    if (!ctx) return;
+    growthChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+        datasets: [{
+          label: 'Weight (kg)',
+          data: [22.1, 22.4, 22.8, 23.2, 23.5, 23.8, 24.0],
+          borderColor: '#22c55e',
+          backgroundColor: 'rgba(34,197,94,.1)',
+          fill: true,
+          tension: 0.4,
+          pointBackgroundColor: '#22c55e',
+          pointRadius: 5
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: { grid: { color: 'rgba(0,0,0,.06)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  function switchGrowthTab(el, key) {
+    document.querySelectorAll('#section-growth .chart-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    if (!growthChart) return;
+    const datasets = {
+      weight: [22.1, 22.4, 22.8, 23.2, 23.5, 23.8, 24.0],
+      height: [124, 124.5, 125.2, 126, 126.8, 127.5, 128],
+      bmi:    [14.4, 14.5, 14.5, 14.6, 14.6, 14.6, 14.6]
+    };
+    growthChart.data.datasets[0].data = datasets[key];
+    growthChart.data.datasets[0].label = key.charAt(0).toUpperCase() + key.slice(1);
+    growthChart.update();
+  }
+
+  function initReportChart() {
+    if (reportChart) return;
+    const ctx = document.getElementById('reportChart')?.getContext('2d');
+    if (!ctx) return;
+    reportChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: days,
+        datasets: [
+          { label: 'Actual', data: [1400, 1350, 1600, 1450, 1380, 1520, 1240], backgroundColor: 'rgba(34,197,94,.7)', borderRadius: 6 },
+          { label: 'Goal', data: [1600,1600,1600,1600,1600,1600,1600], backgroundColor: 'rgba(0,0,0,.06)', borderRadius: 6 }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'top', labels: { font: { size: 12 } } } },
+        scales: {
+          y: { grid: { color: 'rgba(0,0,0,.06)' } },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => { initCharts(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   VARIABLES (FULL)
+========================= */
+:root {
+  --green-50: #ecfdf5;
+  --green-100: #d1fae5;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+
+  --bg: #f9fafb;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+
+  --text-primary: #111827;
+  --text-secondary: #374151;
+  --text-muted: #6b7280;
+
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+
+  --transition: all 0.25s ease;
+
+  --shadow-md: 0 8px 25px rgba(0,0,0,0.08);
+  --shadow-green: 0 10px 25px rgba(34,197,94,0.3);
+}
+
+/* =========================
+   BODY
+========================= */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: linear-gradient(135deg, var(--green-50), #fff);
+  color: var(--text-primary);
+  padding-top: 80px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+.navbar-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.brand-icon {
+  font-size: 1.2rem;
+}
+
+.brand-text {
+  font-size: 1.1rem;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar-link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.navbar-link.active {
+  color: var(--green-600);
+  font-weight: 700;
+}
+
+.navbar-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-nav-primary {
+  background: var(--green-500);
+  color: white;
+  padding: 8px 14px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+}
+
+.btn-nav-outline {
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   HERO FIX
+========================= */
+.section-label {
+  font-size: 0.85rem;
+  color: var(--green-600);
+  margin-bottom: 10px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--green-500), var(--green-600));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* =========================
+   MOBILE MENU FIX
+========================= */
+.mobile-menu {
+  display: none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+  background: #111827;
+  color: #fff;
+  margin-top: 60px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+.footer-links a {
+  display: block;
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 14px;
+  border-top: 1px solid #374151;
+  font-size: 0.8rem;
+}
+
+/* =========================
+   CHATBOT FIX
+========================= */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--green-500);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.chatbot-window {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: none;
+}
+
+/* =========================
+   FAQ FIX (IMPORTANT)
+========================= */
+.faq-answer.open {
+  max-height: 400px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}

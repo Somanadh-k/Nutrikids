@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — NutriKids</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/contact.css">
+  
+  <style>
+    /* Hero */
+    .contact-hero { padding: 7rem 1.5rem 4rem; text-align: center; background: linear-gradient(135deg, var(--green-50) 0%, #fff 60%); }
+    .contact-hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 1rem; }
+    .contact-hero p { font-size: 1.05rem; color: var(--text-muted); max-width: 550px; margin: 0 auto; }
+
+    /* Container */
+    .contact-container { max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+
+    /* Contact Info Cards */
+    .contact-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 4rem; }
+    .contact-info-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: 2rem; text-align: center; transition: var(--transition); }
+    .contact-info-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--green-300); }
+    .contact-info-icon { width: 60px; height: 60px; border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0 auto 1rem; }
+    .contact-info-icon.green { background: rgba(34,197,94,.12); }
+    .contact-info-icon.blue { background: rgba(59,130,246,.12); }
+    .contact-info-icon.purple { background: rgba(139,92,246,.12); }
+    .contact-info-card h3 { font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: .4rem; }
+    .contact-info-card p { font-size: .88rem; color: var(--text-muted); line-height: 1.6; }
+    .contact-info-card a { color: var(--green-600); font-weight: 600; text-decoration: none; }
+    .contact-info-card a:hover { text-decoration: underline; }
+
+    /* Main Grid */
+    .contact-main-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: start; margin-bottom: 4rem; }
+
+    /* Form Card */
+    .contact-form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: 2.5rem; }
+    .contact-form-card h2 { font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: .5rem; }
+    .contact-form-card .desc { font-size: .9rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6; }
+
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: .84rem; font-weight: 600; margin-bottom: .4rem; color: var(--text-secondary); }
+    .form-input { width: 100%; padding: .8rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); color: var(--text-primary); font-size: .9rem; outline: none; transition: var(--transition); font-family: inherit; }
+    .form-input:focus { border-color: var(--green-500); background: var(--surface); }
+    .form-textarea { resize: vertical; min-height: 140px; }
+    .form-select { width: 100%; padding: .8rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius-lg); background: var(--bg); color: var(--text-primary); font-size: .9rem; outline: none; transition: var(--transition); font-family: inherit; appearance: none; cursor: pointer; }
+    .form-select:focus { border-color: var(--green-500); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .contact-submit { width: 100%; padding: .9rem; background: linear-gradient(135deg, var(--green-500), var(--green-600)); color: #fff; border: none; border-radius: var(--radius-lg); font-size: 1rem; font-weight: 700; cursor: pointer; transition: var(--transition); font-family: inherit; }
+    .contact-submit:hover { transform: translateY(-2px); box-shadow: var(--shadow-green); }
+    .contact-submit:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+    /* Map + Social Sidebar */
+    .contact-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+    .map-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2xl); overflow: hidden; }
+    .map-placeholder { height: 220px; background: linear-gradient(135deg, var(--green-50), var(--green-100)); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--green-700); }
+    .map-placeholder .icon { font-size: 2.5rem; margin-bottom: .5rem; }
+    .map-placeholder h4 { font-weight: 700; font-size: 1rem; }
+    .map-placeholder p { font-size: .85rem; opacity: .7; margin-top: .25rem; }
+    .map-details { padding: 1.25rem; }
+    .map-details h3 { font-size: .95rem; font-weight: 800; margin-bottom: .5rem; }
+    .map-details p { font-size: .85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Hours */
+    .hours-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: 1.5rem; }
+    .hours-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 1rem; }
+    .hours-row { display: flex; justify-content: space-between; font-size: .88rem; padding: .5rem 0; border-bottom: 1px solid var(--border); }
+    .hours-row:last-child { border: none; }
+    .hours-row .day { color: var(--text-secondary); font-weight: 500; }
+    .hours-row .time { font-weight: 700; color: var(--text-primary); }
+    .hours-row .time.closed { color: #ef4444; }
+
+    /* Social Links */
+    .social-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2xl); padding: 1.5rem; }
+    .social-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 1rem; }
+    .social-links { display: flex; gap: .75rem; }
+    .social-link { width: 44px; height: 44px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; text-decoration: none; transition: var(--transition); border: 1.5px solid var(--border); }
+    .social-link:hover { transform: translateY(-3px); border-color: var(--green-400); background: var(--green-50); }
+
+    /* FAQ Section */
+    .faq-section { max-width: 860px; margin: 0 auto; }
+    .faq-section-header { text-align: center; margin-bottom: 2.5rem; }
+    .faq-section-header h2 { font-size: 2rem; font-weight: 800; }
+    .faq-section-header p { color: var(--text-muted); margin-top: .5rem; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); margin-bottom: .75rem; overflow: hidden; transition: var(--transition); }
+    .faq-item:hover { border-color: var(--green-300); }
+    .faq-question { display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 1.5rem; cursor: pointer; font-size: .95rem; font-weight: 700; color: var(--text-primary); user-select: none; }
+    .faq-icon { font-size: 1.1rem; font-weight: 400; color: var(--green-600); flex-shrink: 0; margin-left: 1rem; transition: transform .25s; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .25s; }
+    .faq-answer.open { max-height: 400px; }
+    .faq-answer-inner { padding: 0 1.5rem 1.25rem; font-size: .9rem; color: var(--text-secondary); line-height: 1.7; border-top: 1px solid var(--border); padding-top: 1rem; }
+
+    /* Toast form success */
+    .form-success { display: none; text-align: center; padding: 2rem; }
+    .form-success .icon { font-size: 3rem; margin-bottom: 1rem; }
+    .form-success h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: .5rem; }
+    .form-success p { color: var(--text-muted); font-size: .9rem; }
+
+    @media (max-width: 900px) {
+      .contact-main-grid { grid-template-columns: 1fr; }
+      .contact-info-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .contact-form-card { padding: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-container">
+    <a href="../index.html" class="navbar-brand">
+      <div class="brand-icon">🥦</div>
+      <span class="brand-text">NutriKids</span>
+    </a>
+    <div class="navbar-links">
+      <a href="../index.html" class="navbar-link">Home</a>
+      <a href="tracker.html" class="navbar-link">Tracker</a>
+      <a href="dashboard.html" class="navbar-link">Dashboard</a>
+      <a href="education.html" class="navbar-link">Learn</a>
+      <a href="contact.html" class="navbar-link active">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <div class="lang-switcher">
+        <button class="lang-btn" id="lang-btn"><span class="lang-icon">🌐</span><span id="current-lang">English</span><span class="lang-arrow">▾</span></button>
+        <div class="lang-dropdown" id="lang-dropdown"></div>
+      </div>
+      <a href="login.html" class="btn-nav-outline">Login</a>
+      <a href="register.html" class="btn-nav-primary">Sign Up</a>
+    </div>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="../index.html" class="mobile-link">Home</a>
+  <a href="tracker.html" class="mobile-link">Tracker</a>
+  <a href="dashboard.html" class="mobile-link">Dashboard</a>
+  <a href="education.html" class="mobile-link">Learn</a>
+  <a href="contact.html" class="mobile-link">Contact</a>
+  <a href="login.html" class="mobile-link">Login</a>
+  <a href="register.html" class="mobile-link">Sign Up Free</a>
+  <div class="mobile-lang-section">
+    <p class="mobile-lang-title">Choose Language</p>
+    <div class="mobile-lang-grid" id="mobile-lang-grid"></div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="contact-hero">
+  <div class="section-label animate-on-scroll">💬 Get in Touch</div>
+  <h1 class="animate-on-scroll">We're Here to <span class="text-gradient">Help You</span></h1>
+  <p class="animate-on-scroll">Have questions about your child's nutrition? Need help with the app? Our team of nutrition experts and support staff are ready to assist.</p>
+</section>
+
+<div class="contact-container">
+
+  <!-- Contact Info Cards -->
+  <div class="contact-info-grid">
+    <div class="contact-info-card animate-on-scroll">
+      <div class="contact-info-icon green">📧</div>
+      <h3>Email Us</h3>
+      <p>For general enquiries and partnership requests</p>
+      <a href="mailto:Brijesh.M@gmail.com">Brijesh.M@gmail.com</a>
+    </div>
+    <div class="contact-info-card animate-on-scroll">
+      <div class="contact-info-icon blue">📱</div>
+      <h3>WhatsApp Support</h3>
+      <p>Quick responses via WhatsApp — Mon to Sat, 9AM–6PM IST</p>
+      <a href="https://wa.me/919876543210" target="_blank">+91 98765 43210</a>
+    </div>
+    <div class="contact-info-card animate-on-scroll">
+      <div class="contact-info-icon purple">📍</div>
+      <h3>Our Office</h3>
+      <p>NutriKids Technologies Pvt. Ltd.<br>Bengaluru, Karnataka 560001</p>
+      <a href="#map">View on Map</a>
+    </div>
+  </div>
+
+  <!-- Main Grid: Form + Sidebar -->
+  <div class="contact-main-grid">
+
+    <!-- Contact Form -->
+    <div class="contact-form-card animate-on-scroll">
+      <h2>Send Us a Message 💌</h2>
+      <p class="desc">Fill in the form and we'll get back to you within 24 hours. For urgent nutrition queries, use our NutriBot chatbot for instant answers!</p>
+
+      <div id="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name *</label>
+            <input type="text" class="form-input" id="cf-fname" placeholder="Sunita">
+          </div>
+          <div class="form-group">
+            <label>Last Name *</label>
+            <input type="text" class="form-input" id="cf-lname" placeholder="Sharma">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" class="form-input" id="cf-email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label>Phone (optional)</label>
+          <input type="tel" class="form-input" id="cf-phone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>Subject *</label>
+          <select class="form-select" id="cf-subject">
+            <option value="">Select a topic</option>
+            <option>General Nutrition Query</option>
+            <option>App Technical Support</option>
+            <option>Child Nutrition Concern</option>
+            <option>Partnership / Collaboration</option>
+            <option>Press / Media Enquiry</option>
+            <option>Feedback / Suggestions</option>
+            <option>Account Issues</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Child's Age Group (if applicable)</label>
+          <select class="form-select" id="cf-age">
+            <option value="">Not applicable</option>
+            <option>0–2 years (Infant/Toddler)</option>
+            <option>3–5 years (Preschool)</option>
+            <option>6–10 years (Primary School)</option>
+            <option>11–15 years (Middle School)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Message *</label>
+          <textarea class="form-input form-textarea" id="cf-message" placeholder="Tell us how we can help. Be as detailed as possible — the more context you provide, the better we can assist you."></textarea>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1.5rem;">
+          <input type="checkbox" id="cf-newsletter" style="width:auto;accent-color:var(--green-500);margin-top:.2rem" checked>
+          <label for="cf-newsletter" style="font-size:.84rem;color:var(--text-secondary);cursor:pointer;line-height:1.5;margin:0">Subscribe to NutriKids newsletter for weekly nutrition tips and healthy recipes for kids</label>
+        </div>
+        <button class="contact-submit" id="contact-submit-btn" onclick="submitContactForm()">Send Message ✉️</button>
+      </div>
+
+      <div class="form-success" id="form-success">
+        <div class="icon">✅</div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out! We've received your message and will reply to <strong id="reply-email"></strong> within 24 hours.</p>
+        <button onclick="resetForm()" style="margin-top:1rem;padding:.6rem 1.5rem;background:var(--green-500);color:#fff;border:none;border-radius:var(--radius-lg);cursor:pointer;font-weight:600">Send Another Message</button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="contact-sidebar animate-on-scroll">
+
+      <!-- Map -->
+      <div class="map-card" id="map">
+        <div class="map-placeholder">
+          <div class="icon">📍</div>
+          <h4>NutriKids HQ</h4>
+          <p>Bengaluru, Karnataka</p>
+        </div>
+        <div class="map-details">
+          <h3>NutriKids Technologies Pvt. Ltd.</h3>
+          <p>4th Floor, Tech Hub, HSR Layout<br>Bengaluru, Karnataka 560102<br>India</p>
+        </div>
+      </div>
+
+      <!-- Business Hours -->
+      <div class="hours-card">
+        <h3>🕐 Support Hours</h3>
+        <div class="hours-row"><span class="day">Monday – Friday</span><span class="time">9:00 AM – 6:00 PM IST</span></div>
+        <div class="hours-row"><span class="day">Saturday</span><span class="time">10:00 AM – 4:00 PM IST</span></div>
+        <div class="hours-row"><span class="day">Sunday</span><span class="time closed">Closed</span></div>
+        <div class="hours-row"><span class="day">Public Holidays</span><span class="time closed">Closed</span></div>
+        <p style="font-size:.78rem;color:var(--text-muted);margin-top:.75rem">NutriBot AI is available 24/7 for instant nutrition queries!</p>
+      </div>
+
+      <!-- Social -->
+      <div class="social-card">
+        <h3>🌐 Follow Us</h3>
+        <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">Stay updated with nutrition tips, recipes, and child health advice.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Instagram">📸</a>
+          <a href="#" class="social-link" title="Facebook">👥</a>
+          <a href="#" class="social-link" title="YouTube">▶️</a>
+          <a href="#" class="social-link" title="Twitter/X">🐦</a>
+          <a href="#" class="social-link" title="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="hours-card">
+        <h3>⚡ Quick Help</h3>
+        <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:.25rem;">
+          <a href="tracker.html" style="display:flex;align-items:center;gap:.75rem;padding:.75rem;background:var(--bg);border-radius:var(--radius-lg);text-decoration:none;color:var(--text-primary);transition:var(--transition)" onmouseover="this.style.background='var(--green-50)'" onmouseout="this.style.background='var(--bg)'">
+            <span>🤖</span><div><div style="font-size:.88rem;font-weight:600">AI Meal Analyzer</div><div style="font-size:.75rem;color:var(--text-muted)">Analyze any meal instantly</div></div>
+          </a>
+          <a href="education.html" style="display:flex;align-items:center;gap:.75rem;padding:.75rem;background:var(--bg);border-radius:var(--radius-lg);text-decoration:none;color:var(--text-primary);transition:var(--transition)" onmouseover="this.style.background='var(--green-50)'" onmouseout="this.style.background='var(--bg)'">
+            <span>📚</span><div><div style="font-size:.88rem;font-weight:600">Nutrition Guide</div><div style="font-size:.75rem;color:var(--text-muted)">Learn about all nutrients</div></div>
+          </a>
+          <a href="dashboard.html" style="display:flex;align-items:center;gap:.75rem;padding:.75rem;background:var(--bg);border-radius:var(--radius-lg);text-decoration:none;color:var(--text-primary);transition:var(--transition)" onmouseover="this.style.background='var(--green-50)'" onmouseout="this.style.background='var(--bg)'">
+            <span>📊</span><div><div style="font-size:.88rem;font-weight:600">My Dashboard</div><div style="font-size:.75rem;color:var(--text-muted)">View nutrition progress</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Section -->
+  <div class="faq-section">
+    <div class="faq-section-header animate-on-scroll">
+      <div class="section-label">❓ FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Quick answers to common questions about NutriKids</p>
+    </div>
+
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question">Is NutriKids free to use?<span class="faq-icon">+</span></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Yes! NutriKids is completely free for families. You can track nutrition for up to 3 children, use our AI Meal Analyzer, chat with NutriBot, and access the full Nutrition Education library — all at no cost. We believe every Indian child deserves access to quality nutrition guidance.</div></div>
+    </div>
+
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question">How accurate is the AI meal analysis?<span class="faq-icon">+</span></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Our AI Meal Analyzer is powered by Google's Gemini 2.0 Flash model and trained on extensive nutritional databases. It provides approximate calorie and nutrient estimates based on common serving sizes. Results are educational estimates and should not replace professional medical advice. For children with medical conditions, always consult a registered dietitian.</div></div>
+    </div>
+
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question">Which languages does NutriKids support?<span class="faq-icon">+</span></div>
+      <div class="faq-answer"><div class="faq-answer-inner">NutriKids supports 9 Indian languages: English, Hindi (हिंदी), Tamil (தமிழ்), Telugu (తెలుగు), Kannada (ಕನ್ನಡ), Malayalam (മലയാളം), Marathi (मराठी), Bengali (বাংলা), and Gujarati (ગુજરાતી). The NutriBot chatbot can respond in your preferred language!</div></div>
+    </div>
+
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question">Is my child's data safe and private?<span class="faq-icon">+</span></div>
+      <div class="faq-answer"><div class="faq-answer-inner">Absolutely. We take your child's privacy seriously. All data is encrypted and stored securely. We never sell or share personal data with third parties. You can delete your account and all associated data at any time from your account settings.</div></div>
+    </div>
+
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question">Can NutriKids replace a doctor or dietitian?<span class="faq-icon">+</span></div>
+      <div class="faq-answer"><div class="faq-answer-inner">No. NutriKids is an educational and tracking tool to help parents make more informed food choices. It is NOT a medical platform and cannot diagnose or treat nutritional deficiencies or medical conditions. If you suspect your child has a health issue, please consult a qualified pediatrician or registered dietitian.</div></div>
+    </div>
+
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question">How do I track my child's progress over time?<span class="faq-icon">+</span></div>
+      <div class="faq-answer"><div class="faq-answer-inner">After creating an account and setting up your child's profile, you can log daily meals and measurements from the Dashboard. The Growth Tracker shows weight and height trends over time, and the Weekly Reports give you a comprehensive nutritional summary each week.</div></div>
+    </div>
+
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question">What age group is NutriKids designed for?<span class="faq-icon">+</span></div>
+      <div class="faq-answer"><div class="faq-answer-inner">NutriKids is designed for children aged 3 to 15 years. The nutrition recommendations, meal suggestions, and educational content are tailored for this age group, keeping in mind the specific growth and developmental needs of Indian children in different life stages (preschool, primary school, and adolescence).</div></div>
+    </div>
+
+    <div class="faq-item animate-on-scroll">
+      <div class="faq-question">How do I report a bug or suggest a feature?<span class="faq-icon">+</span></div>
+      <div class="faq-answer"><div class="faq-answer-inner">We love hearing from our users! Use the contact form above and select "Feedback / Suggestions" as the subject. You can also email us at Brijesh.M@gmail.com. We review all feedback carefully and prioritize features based on user demand.</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="brand-icon">🥦</div>
+        <span>NutriKids</span>
+      </div>
+      <p class="footer-tagline">Smart nutrition for Indian children. Building healthier futures, one meal at a time.</p>
+      <div class="footer-social">
+        <a href="#" class="footer-social-link">📸</a>
+        <a href="#" class="footer-social-link">👥</a>
+        <a href="#" class="footer-social-link">▶️</a>
+        <a href="#" class="footer-social-link">💬</a>
+      </div>
+    </div>
+    <div class="footer-links">
+      <h4>Product</h4>
+      <a href="tracker.html">AI Meal Analyzer</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="education.html">Nutrition Guide</a>
+      <a href="register.html">Get Started Free</a>
+    </div>
+    <div class="footer-links">
+      <h4>Company</h4>
+      <a href="../index.html">About NutriKids</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <a href="mailto:Brijesh.M@gmail.com">Brijesh.M@gmail.com</a>
+      <a href="#">+91 98765 43210</a>
+      <a href="#">Bengaluru, Karnataka</a>
+      <a href="#">Monday–Saturday: 9AM–6PM</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 NutriKids Technologies Pvt. Ltd. All rights reserved.</p>
+    <p>Made with ❤️ for Indian families</p>
+  </div>
+</footer>
+
+<!-- Chatbot -->
+<button class="chatbot-toggle" id="chatbot-toggle">🤖<span class="notif"></span></button>
+<div class="chatbot-window" id="chatbot-window">
+  <div class="chatbot-header">
+    <div class="chatbot-header-info">
+      <div class="chatbot-avatar">🌿</div>
+      <div><div class="chatbot-name">NutriBot</div><div class="chatbot-status">● Online</div></div>
+    </div>
+    <div class="chatbot-header-actions">
+      <button class="chatbot-action-btn" id="chatbot-clear">🗑️</button>
+      <button class="chatbot-action-btn" id="chatbot-close">✕</button>
+    </div>
+  </div>
+  <div class="chatbot-messages" id="chatbot-messages">
+    <div class="chat-msg">
+      <div class="chat-msg-avatar">🌿</div>
+      <div class="chat-bubble bot">Hi! I'm NutriBot 🌿 Have a nutrition question? I'm here to help 24/7!</div>
+    </div>
+  </div>
+  <div class="chatbot-input-area">
+    <textarea class="chatbot-input" id="chatbot-input" placeholder="Ask NutriBot..." rows="1"></textarea>
+    <button class="chatbot-send" id="chatbot-send" disabled>➤</button>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script>
+  function submitContactForm() {
+    const fname = document.getElementById('cf-fname').value.trim();
+    const lname = document.getElementById('cf-lname').value.trim();
+    const email = document.getElementById('cf-email').value.trim();
+    const subject = document.getElementById('cf-subject').value;
+    const message = document.getElementById('cf-message').value.trim();
+
+    if (!fname) { showToast('Please enter your first name', 'warning'); return; }
+    if (!email || !email.includes('@')) { showToast('Please enter a valid email address', 'warning'); return; }
+    if (!subject) { showToast('Please select a subject', 'warning'); return; }
+    if (!message || message.length < 10) { showToast('Please enter a message (at least 10 characters)', 'warning'); return; }
+
+    const btn = document.getElementById('contact-submit-btn');
+    btn.textContent = 'Sending...'; btn.disabled = true;
+
+    setTimeout(() => {
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('reply-email').textContent = email;
+      document.getElementById('form-success').style.display = 'block';
+      showToast('Message sent successfully! 📧', 'success');
+    }, 1500);
+  }
+
+  function resetForm() {
+    document.getElementById('contact-form').style.display = 'block';
+    document.getElementById('form-success').style.display = 'none';
+    document.getElementById('contact-submit-btn').textContent = 'Send Message ✉️';
+    document.getElementById('contact-submit-btn').disabled = false;
+    ['cf-fname','cf-lname','cf-email','cf-phone','cf-message'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cf-subject').value = '';
+    document.getElementById('cf-age').value = '';
+  }
+</script>
+</body>
+</html>

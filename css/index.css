@@ -1,0 +1,268 @@
+/* ===============================
+   NUTRIKIDS INDEX PAGE CSS
+   Clean + Futuristic + Stable
+================================ */
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* VARIABLES */
+:root {
+  --bg: #020617;
+  --surface: rgba(15, 23, 42, 0.7);
+  --border: rgba(255,255,255,0.08);
+
+  --green: #22c55e;
+  --blue: #38bdf8;
+
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+
+  --radius: 14px;
+}
+
+/* BASE */
+body {
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #0f172a, #020617);
+  color: var(--text);
+}
+
+/* CONTAINER */
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* NAVBAR */
+.navbar {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(2,6,23,0.7);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.navbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar-link {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.navbar-link:hover {
+  color: var(--text);
+}
+
+/* BUTTONS */
+.btn {
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #22c55e, #4ade80);
+  color: #020617;
+}
+
+.btn-primary:hover {
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* HERO */
+.hero {
+  padding: 120px 0 80px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero-title {
+  font-size: 3rem;
+  font-weight: 800;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #22c55e, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+  margin-top: 15px;
+  color: var(--muted);
+}
+
+.hero-ctas {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.hero-proof {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* CARD */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: var(--radius);
+}
+
+/* NUTRITION BAR */
+.nutrition-bar {
+  margin-top: 15px;
+}
+
+.nutrition-bar-track {
+  height: 8px;
+  background: #1e293b;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.nutrition-bar-fill {
+  height: 100%;
+  background: var(--green);
+}
+
+/* FEATURES */
+.features {
+  padding: 80px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+}
+
+/* CTA */
+.cta-section {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 30px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* CHATBOT */
+.chatbot-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--green);
+  border: none;
+  padding: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.chatbot-window {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: none;
+  flex-direction: column;
+}
+
+.chatbot-header {
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chatbot-messages {
+  padding: 10px;
+}
+
+.chat-bubble {
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(56,189,248,0.1);
+}
+
+.chatbot-input-area {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+
+.chatbot-input-area input {
+  flex: 1;
+  padding: 10px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+}
+
+.chatbot-input-area button {
+  background: var(--green);
+  border: none;
+  padding: 10px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
